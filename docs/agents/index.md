@@ -1,6 +1,6 @@
 # Articles by Stage
 
-Articles follow the [learning roadmap](/roadmap). Each stage pairs articles with a hands-on project. Unchecked items are planned — [contributions welcome](/guide/contributing).
+Articles follow the [learning roadmap](/roadmap). Each stage pairs articles with a hands-on project. [Contributions welcome](/guide/contributing).
 
 ## Stage 1 · Core concepts
 
@@ -11,66 +11,66 @@ Articles follow the [learning roadmap](/roadmap). Each stage pairs articles with
 
 ## Stage 2 · LLM APIs & tool calling
 
-- [ ] Messages APIs and structured output
-- [ ] Tool calling end to end — project: `02-tool-calling-loop`
-- [ ] Writing tools the model can use well
-- [ ] SDKs compared: Anthropic, OpenAI Agents SDK, Google genai
+- [x] [Messages APIs and structured output](./messages-api-structured-output)
+- [x] [Tool calling end to end](./tool-calling) — project: [`02-tool-calling-loop`](/projects/02-tool-calling-loop)
+- [x] [Writing tools the model can use well](./tool-design)
+- [x] [SDKs compared: Anthropic, OpenAI Agents SDK, Google genai](./sdk-comparison)
 
 ## Stage 3 · Single agent: loop, context, memory
 
-- [ ] The agent loop and ReAct — project: `03-react-agent`
-- [ ] Context, state, and memory
-- [ ] Context engineering
-- [ ] Context compaction
-- [ ] Planning, reflection, and loop engineering
+- [x] [The agent loop and ReAct](./agent-loop-react) — project: [`03-react-agent`](/projects/03-react-agent)
+- [x] [Context, state, and memory](./context-state-memory)
+- [x] [Context engineering](./context-engineering)
+- [x] [Context compaction](./context-compaction)
+- [x] [Planning, reflection, and loop engineering](./planning-reflection-loops)
 
 ## Stage 4 · RAG & knowledge
 
-- [ ] RAG fundamentals — project: `04-rag-pipeline`
-- [ ] Advanced retrieval: hybrid search, contextual retrieval, GraphRAG
-- [ ] Agentic RAG and memory architectures
+- [x] [RAG fundamentals](./rag-fundamentals) — project: [`04-rag-pipeline`](/projects/04-rag-pipeline)
+- [x] [Advanced retrieval: hybrid search, contextual retrieval, GraphRAG](./advanced-retrieval)
+- [x] [Agentic RAG and memory architectures](./agentic-rag-memory)
 
 ## Stage 5 · Tool ecosystem & frameworks
 
-- [ ] Model Context Protocol (MCP) — project: `05-mcp-server`
-- [ ] Skills: loading knowledge on demand
-- [ ] LangGraph in depth — project: `05-langgraph-basics`
-- [ ] Framework survey and how to choose
+- [x] [Model Context Protocol (MCP)](./mcp) — project: [`05-mcp-server`](/projects/05-mcp-server)
+- [x] [Skills: loading knowledge on demand](./skills)
+- [x] [LangGraph in depth](./langgraph) — project: [`05-langgraph-basics`](/projects/05-langgraph-basics)
+- [x] [Framework survey and how to choose](./framework-survey)
 
 ## Stage 6 · Multi-agent & design patterns
 
-- [ ] Single-agent vs multi-agent: where the boundary is
-- [ ] Workflow patterns: chaining, routing, parallelization
-- [ ] Orchestrator-workers and evaluator-optimizer — project: `06-research-assistant`
-- [ ] Subagents and context isolation
-- [ ] Agent teams and communication protocols
-- [ ] Human-in-the-loop
+- [x] [Single-agent vs multi-agent: where the boundary is](./single-vs-multi-agent)
+- [x] [Workflow patterns: chaining, routing, parallelization](./workflow-patterns)
+- [x] [Orchestrator-workers and evaluator-optimizer](./orchestrator-evaluator) — project: [`06-research-assistant`](/projects/06-research-assistant)
+- [x] [Subagents and context isolation](./subagents)
+- [x] [Agent teams and communication protocols](./agent-teams)
+- [x] [Human-in-the-loop](./human-in-the-loop)
 
 ## Stage 7 · Coding agents & harness internals
 
-- [ ] What a harness is
-- [ ] Inside Claude Code
-- [ ] Inside OpenAI Codex CLI
-- [ ] Open-source harnesses compared
-- [ ] Permissions, approvals, and sandboxing
-- [ ] Session logs, resume, and interrupts — project: `07-mini-coding-agent`
+- [x] [What a harness is](./what-is-a-harness)
+- [x] [Inside Claude Code](./inside-claude-code)
+- [x] [Inside OpenAI Codex CLI](./inside-codex-cli)
+- [x] [Open-source harnesses compared](./open-source-harnesses)
+- [x] [Permissions, approvals, and sandboxing](./permissions-sandboxing)
+- [x] [Session logs, resume, and interrupts](./sessions-interrupts) — project: [`07-mini-coding-agent`](/projects/07-mini-coding-agent)
 
 ## Stage 8 · Production: evals, security, infra
 
-- [ ] Evaluating agents — project: `08-agent-evals`
-- [ ] Eval-driven development
-- [ ] Tracing, cost, and latency
-- [ ] Security: prompt injection and trust boundaries
-- [ ] Fault tolerance
-- [ ] Async and event-driven agent architecture
+- [x] [Evaluating agents](./evaluating-agents) — project: [`08-agent-evals`](/projects/08-agent-evals)
+- [x] [Eval-driven development](./eval-driven-development)
+- [x] [Tracing, cost, and latency](./observability)
+- [x] [Security: prompt injection and trust boundaries](./security)
+- [x] [Fault tolerance](./fault-tolerance)
+- [x] [Async and event-driven agent architecture](./async-architecture)
 
 ## Stage 9 · Advanced topics (optional)
 
-- [ ] Multimodal and real-time agents
-- [ ] Agent self-evolution
-- [ ] Agent training: SFT and RL
-- [ ] Deep research agents
+- [x] [Multimodal and real-time agents](./multimodal-realtime)
+- [x] [Agent self-evolution](./self-evolution)
+- [x] [Agent training: SFT and RL](./agent-training)
+- [x] [Deep research agents](./deep-research)
 
 ## Capstone
 
-- [ ] Capstone project guide
+- [x] [Capstone project guide](./capstone)

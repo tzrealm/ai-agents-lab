@@ -34,7 +34,7 @@ uv sync
 uv run pytest     # tests use a fake LLM provider, no API key needed
 ```
 
-See the [project list](https://tzrealm.github.io/ai-agents-lab/projects/) for what's planned.
+See the [project list](https://tzrealm.github.io/ai-agents-lab/projects/) for all projects.
 
 > 国内用户可设置 `UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple` 加速依赖下载。
 

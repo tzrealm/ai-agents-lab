@@ -1,0 +1,22 @@
+[project]
+name = "mcp-server"
+version = "0.1.0"
+description = "A small MCP server (MCPServer, formerly FastMCP) with notes, text-stats, and unit-conversion tools"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.3.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+# Always resolve from public PyPI so the lockfile works for everyone
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

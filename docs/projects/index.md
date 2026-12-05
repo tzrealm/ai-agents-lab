@@ -4,14 +4,14 @@ Every roadmap stage has a hands-on project in the repo's [`projects/`](https://g
 
 | Project | Stage | What you'll build | Status |
 |---|---|---|---|
-| `02-tool-calling-loop` | 2 | A complete tool-calling loop with a fake LLM provider | Planned |
-| `03-react-agent` | 3 | A ReAct agent from scratch with planning, memory, and compaction | Planned |
-| `04-rag-pipeline` | 4 | Retrieval over this wiki's docs, upgraded to agentic RAG | Planned |
-| `05-mcp-server` | 5 | An MCP server exposing a few useful tools | Planned |
-| `05-langgraph-basics` | 5 | The stage 3 agent rebuilt with LangGraph | Planned |
-| `06-research-assistant` | 6 | Orchestrator + parallel research subagents + evaluator | Planned |
-| `07-mini-coding-agent` | 7 | A minimal coding agent with permissions and a session log | Planned |
-| `08-agent-evals` | 8 | Evals and tracing for the stage 6 project | Planned |
+| [`02-tool-calling-loop`](./02-tool-calling-loop) | 2 | A complete tool-calling loop: calculator/weather/unit tools, parallel calls, is_error results, step limit; deterministic fake LLM plus optional Anthropic provider | Ready |
+| [`03-react-agent`](./03-react-agent) | 3 | A ReAct agent from scratch with budgets, loop detection, a todo planner, short-term memory, and two-stage context compaction | Ready |
+| [`04-rag-pipeline`](./04-rag-pipeline) | 4 | Offline RAG from scratch: chunking, BM25, TF-IDF vectors, RRF hybrid search, cited answers, then agentic retrieval via a search tool | Ready |
+| [`05-mcp-server`](./05-mcp-server) | 5 | A safe MCP server (Python SDK 2.x `MCPServer`): sandboxed notes tools, text stats, unit converter, resources, a prompt, in-process client tests | Ready |
+| [`05-langgraph-basics`](./05-langgraph-basics) | 5 | The stage 3 ReAct agent as a LangGraph `StateGraph`: agent/tool nodes, conditional edge, step cap, approval interrupt, checkpointer, fan-out/fan-in | Ready |
+| [`06-research-assistant`](./06-research-assistant) | 6 | An orchestrator that plans subtasks, runs isolated research subagents in parallel over an offline corpus, refines the draft with an evaluator loop, and asks for human approval | Ready |
+| [`07-mini-coding-agent`](./07-mini-coding-agent) | 7 | A minimal coding agent: workspace-confined file and shell tools, an allow/ask/deny permission gate, an append-only JSONL session log with resume, context compaction, and budgets | Ready |
+| [`08-agent-evals`](./08-agent-evals) | 8 | An eval harness: YAML eval set, outcome/trajectory/LLM-judge graders, pass@k and pass^k over repeated trials, JSONL tracing, and a CI regression gate | Ready |
 
 ## How to run
 

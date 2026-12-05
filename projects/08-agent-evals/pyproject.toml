@@ -1,0 +1,27 @@
+[project]
+name = "agent-evals"
+version = "0.1.0"
+description = "An eval harness for agents: eval set, graders, pass@k and pass^k, tracing, and a regression gate"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0.4",
+]
+
+[project.optional-dependencies]
+anthropic = [
+    "anthropic>=2.17.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+# Always resolve from public PyPI so the lockfile works for everyone
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -33,13 +33,13 @@ flowchart TD
 | Stage | Theme | Hands-on project | Rough duration |
 |---|---|---|---|
 | 1 | Core concepts | — | 1 week |
-| 2 | LLM APIs & tool calling | `02-tool-calling-loop` | 1–2 weeks |
-| 3 | Single agent: loop, context, memory | `03-react-agent` | 2–3 weeks |
-| 4 | RAG & knowledge | `04-rag-pipeline` | 2 weeks |
-| 5 | Tool ecosystem & frameworks | `05-mcp-server`, `05-langgraph-basics` | 3 weeks |
-| 6 | Multi-agent & design patterns | `06-research-assistant` | 2–3 weeks |
-| 7 | Coding agents & harness internals | `07-mini-coding-agent` | 3–4 weeks |
-| 8 | Production: evals, security, infra | `08-agent-evals` | 2–3 weeks |
+| 2 | LLM APIs & tool calling | [`02-tool-calling-loop`](/projects/02-tool-calling-loop) | 1–2 weeks |
+| 3 | Single agent: loop, context, memory | [`03-react-agent`](/projects/03-react-agent) | 2–3 weeks |
+| 4 | RAG & knowledge | [`04-rag-pipeline`](/projects/04-rag-pipeline) | 2 weeks |
+| 5 | Tool ecosystem & frameworks | [`05-mcp-server`](/projects/05-mcp-server), [`05-langgraph-basics`](/projects/05-langgraph-basics) | 3 weeks |
+| 6 | Multi-agent & design patterns | [`06-research-assistant`](/projects/06-research-assistant) | 2–3 weeks |
+| 7 | Coding agents & harness internals | [`07-mini-coding-agent`](/projects/07-mini-coding-agent) | 3–4 weeks |
+| 8 | Production: evals, security, infra | [`08-agent-evals`](/projects/08-agent-evals) | 2–3 weeks |
 | 9 | Advanced topics (optional) | pick one | ongoing |
 | ★ | Capstone | `capstone-*` | 4+ weeks |
 
@@ -64,7 +64,7 @@ The building blocks every agent is made of.
 - Prompt engineering for tools: writing tool names, descriptions, and parameter docs the model can actually use
 - SDKs compared: Anthropic SDK (Messages API + tool use), OpenAI Agents SDK (agents, tools, handoffs), Google genai SDK
 
-**Project — `02-tool-calling-loop`**: a complete tool-calling loop with a deterministic fake LLM provider (no API key needed for tests), plus an optional real provider.
+**Project — [`02-tool-calling-loop`](/projects/02-tool-calling-loop)**: a complete tool-calling loop with a deterministic fake LLM provider (no API key needed for tests), plus an optional real provider.
 
 ## Stage 3 · Single agent: loop, context, memory
 
@@ -77,7 +77,7 @@ The building blocks every agent is made of.
 - **Loop engineering**: letting an agent iterate against feedback (tests, linters, validators) until the result is correct
 - Error handling: tool failures, retries, and recovery
 
-**Project — `03-react-agent`**: a ReAct agent from scratch in pure Python, with a todo-list planner, short-term memory, and context compaction.
+**Project — [`03-react-agent`](/projects/03-react-agent)**: a ReAct agent from scratch in pure Python, with a todo-list planner, short-term memory, and context compaction.
 
 ## Stage 4 · RAG & knowledge
 
@@ -87,7 +87,7 @@ The building blocks every agent is made of.
 - Agentic RAG: letting the agent decide when and what to retrieve
 - Memory architectures: episodic vs semantic memory, long-term memory stores
 
-**Project — `04-rag-pipeline`**: retrieval over this wiki's own docs, then upgraded to agentic retrieval.
+**Project — [`04-rag-pipeline`](/projects/04-rag-pipeline)**: retrieval over this wiki's own docs, then upgraded to agentic retrieval.
 
 ## Stage 5 · Tool ecosystem & frameworks
 
@@ -113,7 +113,7 @@ The building blocks every agent is made of.
 
 - Framework vs no framework: what you gain, what you give up
 
-**Projects — `05-mcp-server`** (an MCP server exposing a few useful tools) **and `05-langgraph-basics`** (the stage 3 agent rebuilt as a LangGraph graph).
+**Projects — [`05-mcp-server`](/projects/05-mcp-server)** (an MCP server exposing a few useful tools) **and [`05-langgraph-basics`](/projects/05-langgraph-basics)** (the stage 3 agent rebuilt as a LangGraph graph).
 
 ## Stage 6 · Multi-agent & design patterns
 
@@ -126,7 +126,7 @@ The building blocks every agent is made of.
 - Isolation for parallel agents (e.g. one git worktree per agent)
 - Human-in-the-loop: approvals and interrupts
 
-**Project — `06-research-assistant`**: an orchestrator that plans, dispatches research subagents in parallel, and merges results through an evaluator.
+**Project — [`06-research-assistant`](/projects/06-research-assistant)**: an orchestrator that plans, dispatches research subagents in parallel, and merges results through an evaluator.
 
 ## Stage 7 · Coding agents & harness internals
 
@@ -145,7 +145,7 @@ Coding agents are the most successful real-world agents so far. Taking one apart
   - Runtime surfaces: one runtime serving CLI, IDE, and web
 - Using coding agents well in daily development
 
-**Project — `07-mini-coding-agent`**: a minimal coding agent with file and shell tools, a permission gate, a session log, and context compaction.
+**Project — [`07-mini-coding-agent`](/projects/07-mini-coding-agent)**: a minimal coding agent with file and shell tools, a permission gate, a session log, and context compaction.
 
 ## Stage 8 · Production: evals, security, infra
 
@@ -156,7 +156,7 @@ Coding agents are the most successful real-world agents so far. Taking one apart
 - Fault tolerance: timeouts, retries, idempotent tools, fallbacks
 - Agent infrastructure: from harness to production — async and event-driven architectures, queues, long-running tasks, deployment
 
-**Project — `08-agent-evals`**: an eval suite plus tracing for the stage 6 project.
+**Project — [`08-agent-evals`](/projects/08-agent-evals)**: an eval harness for a small agent under test: a YAML eval set, outcome/trajectory/LLM-judge graders, pass@k and pass^k, JSONL tracing, and a CI regression gate.
 
 ## Stage 9 · Advanced topics (optional)
 

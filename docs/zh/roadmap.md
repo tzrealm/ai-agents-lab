@@ -33,13 +33,13 @@ flowchart TD
 | 阶段 | 主题 | 实践项目 | 参考时长 |
 |---|---|---|---|
 | 1 | 核心概念 | — | 1 周 |
-| 2 | LLM API 与工具调用 | `02-tool-calling-loop` | 1–2 周 |
-| 3 | 单 Agent：循环、上下文与记忆 | `03-react-agent` | 2–3 周 |
-| 4 | RAG 与知识 | `04-rag-pipeline` | 2 周 |
-| 5 | 工具生态与框架 | `05-mcp-server`、`05-langgraph-basics` | 3 周 |
-| 6 | 多 Agent 与设计模式 | `06-research-assistant` | 2–3 周 |
-| 7 | Coding Agent 与 Harness 剖析 | `07-mini-coding-agent` | 3–4 周 |
-| 8 | 生产化：评估、安全、基础设施 | `08-agent-evals` | 2–3 周 |
+| 2 | LLM API 与工具调用 | [`02-tool-calling-loop`](/zh/projects/02-tool-calling-loop) | 1–2 周 |
+| 3 | 单 Agent：循环、上下文与记忆 | [`03-react-agent`](/zh/projects/03-react-agent) | 2–3 周 |
+| 4 | RAG 与知识 | [`04-rag-pipeline`](/zh/projects/04-rag-pipeline) | 2 周 |
+| 5 | 工具生态与框架 | [`05-mcp-server`](/zh/projects/05-mcp-server)、[`05-langgraph-basics`](/zh/projects/05-langgraph-basics) | 3 周 |
+| 6 | 多 Agent 与设计模式 | [`06-research-assistant`](/zh/projects/06-research-assistant) | 2–3 周 |
+| 7 | Coding Agent 与 Harness 剖析 | [`07-mini-coding-agent`](/zh/projects/07-mini-coding-agent) | 3–4 周 |
+| 8 | 生产化：评估、安全、基础设施 | [`08-agent-evals`](/zh/projects/08-agent-evals) | 2–3 周 |
 | 9 | 进阶专题（选学） | 任选一个 | 持续 |
 | ★ | 毕业项目 | `capstone-*` | 4 周以上 |
 
@@ -64,7 +64,7 @@ flowchart TD
 - 面向工具的提示词工程：写出模型真正能用好的工具名、描述和参数说明
 - SDK 对比：Anthropic SDK（Messages API + Tool Use）、OpenAI Agents SDK（Agent、Tool、Handoff）、Google genai SDK
 
-**项目 — `02-tool-calling-loop`**：完整的工具调用循环，测试用确定性的假模型（不需要 API key），也可切换到真实模型。
+**项目 — [`02-tool-calling-loop`](/zh/projects/02-tool-calling-loop)**：完整的工具调用循环，测试用确定性的假模型（不需要 API key），也可切换到真实模型。
 
 ## 阶段 3 · 单 Agent：循环、上下文与记忆
 
@@ -77,7 +77,7 @@ flowchart TD
 - **循环工程（Loop Engineering）**：让 Agent 根据反馈（测试、lint、校验器）不断迭代直到正确
 - 错误处理：工具失败、重试与恢复
 
-**项目 — `03-react-agent`**：纯 Python 从零实现 ReAct Agent，包含 todo 规划、短期记忆和上下文压缩。
+**项目 — [`03-react-agent`](/zh/projects/03-react-agent)**：纯 Python 从零实现 ReAct Agent，包含 todo 规划、短期记忆和上下文压缩。
 
 ## 阶段 4 · RAG 与知识
 
@@ -87,7 +87,7 @@ flowchart TD
 - Agentic RAG：让 Agent 自己决定何时检索、检索什么
 - 记忆架构：情景记忆与语义记忆、长期记忆存储
 
-**项目 — `04-rag-pipeline`**：对本站文档做检索问答，再升级为 Agentic 检索。
+**项目 — [`04-rag-pipeline`](/zh/projects/04-rag-pipeline)**：对本站文档做检索问答，再升级为 Agentic 检索。
 
 ## 阶段 5 · 工具生态与框架
 
@@ -113,7 +113,7 @@ flowchart TD
 
 - 用框架 vs 不用框架：得到什么、失去什么
 
-**项目 — `05-mcp-server`**（一个暴露几个实用工具的 MCP server）**和 `05-langgraph-basics`**（用 LangGraph 重写阶段 3 的 Agent）。
+**项目 — [`05-mcp-server`](/zh/projects/05-mcp-server)**（一个暴露几个实用工具的 MCP server）**和 [`05-langgraph-basics`](/zh/projects/05-langgraph-basics)**（用 LangGraph 重写阶段 3 的 Agent）。
 
 ## 阶段 6 · 多 Agent 与设计模式
 
@@ -126,7 +126,7 @@ flowchart TD
 - 并行 Agent 的隔离（例如每个 Agent 一个 git worktree）
 - 人工介入（Human-in-the-loop）：审批与中断
 
-**项目 — `06-research-assistant`**：编排者负责规划，并行派出多个研究子 Agent，再经评估者合并结果。
+**项目 — [`06-research-assistant`](/zh/projects/06-research-assistant)**：编排者负责规划，并行派出多个研究子 Agent，再经评估者合并结果。
 
 ## 阶段 7 · Coding Agent 与 Harness 剖析
 
@@ -145,7 +145,7 @@ Coding Agent 是目前落地最成功的 Agent 形态。拆解它，就能学到
   - 运行时形态：一套运行时同时服务 CLI、IDE 和 Web
 - 在日常开发中用好 Coding Agent
 
-**项目 — `07-mini-coding-agent`**：一个最小的 Coding Agent，包含文件和 shell 工具、权限闸门、会话日志和上下文压缩。
+**项目 — [`07-mini-coding-agent`](/zh/projects/07-mini-coding-agent)**：一个最小的 Coding Agent，包含文件和 shell 工具、权限闸门、会话日志和上下文压缩。
 
 ## 阶段 8 · 生产化：评估、安全、基础设施
 
@@ -156,7 +156,7 @@ Coding Agent 是目前落地最成功的 Agent 形态。拆解它，就能学到
 - 容错：超时、重试、幂等工具、降级方案
 - Agent 基础设施：从 harness 到生产环境——异步与事件驱动架构、队列、长时间运行的任务、部署
 
-**项目 — `08-agent-evals`**：为阶段 6 的项目加上评估集和链路追踪。
+**项目 — [`08-agent-evals`](/zh/projects/08-agent-evals)**：为一个被测的小 Agent 搭建评估框架：YAML 评估集、结果/轨迹/LLM 评审评分器、pass@k 与 pass^k、JSONL 追踪，以及 CI 回归门禁。
 
 ## 阶段 9 · 进阶专题（选学）
 

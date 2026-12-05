@@ -1,0 +1,24 @@
+[project]
+name = "mini-coding-agent"
+version = "0.1.0"
+description = "A minimal coding agent: workspace-confined file and shell tools, a permission gate, an append-only session log with resume, and context compaction"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.17.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+# Always resolve from public PyPI so the lockfile works for everyone
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+# Only collect the project's own tests: sample_repo/ contains a deliberately failing test
+testpaths = ["tests"]

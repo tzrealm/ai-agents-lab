@@ -1,0 +1,23 @@
+[project]
+name = "rag-pipeline"
+version = "0.1.0"
+description = "Offline RAG pipeline: chunking, BM25, TF-IDF vectors, RRF hybrid search, citations, and agentic retrieval"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.17.0",
+    "numpy>=2.4.6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+# Always resolve from public PyPI so the lockfile works for everyone
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
