@@ -18,14 +18,14 @@
 
 ```mermaid
 flowchart TD
-    S1[1. 核心概念] --> S2[2. LLM API 与工具调用]
-    S2 --> S3[3. 单 Agent：循环、上下文与记忆]
+    S1[1. 核心概念] --> S2[2. LLM API<br/>与工具调用]
+    S2 --> S3[3. 单 Agent<br/>循环、上下文<br/>与记忆]
     S3 --> S4[4. RAG 与知识]
     S3 --> S5[5. 工具生态与框架]
-    S4 --> S6[6. 多 Agent 与设计模式]
+    S4 --> S6[6. 多 Agent<br/>与设计模式]
     S5 --> S6
-    S6 --> S7[7. Coding Agent 与 Harness 剖析]
-    S7 --> S8[8. 生产化：评估、安全、基础设施]
+    S6 --> S7[7. Coding Agent<br/>与 Harness 剖析]
+    S7 --> S8[8. 生产化<br/>评估、安全<br/>基础设施]
     S8 --> S9[9. 进阶专题 - 选学]
     S8 --> C[毕业项目]
 ```

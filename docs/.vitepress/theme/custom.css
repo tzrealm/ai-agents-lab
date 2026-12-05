@@ -1,0 +1,13 @@
+/*
+ * Mermaid renders node labels as <p> inside <foreignObject>. VitePress's
+ * `.vp-doc p` margin and line-height leak into them, so wrapped labels
+ * overflow the box Mermaid measured and the second line gets clipped.
+ */
+.vp-doc .mermaid p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.vp-doc .mermaid foreignObject {
+  overflow: visible;
+}
