@@ -8,13 +8,12 @@ Learn to build **AI agents** together: **notes** (a bilingual [VitePress](https:
 
 ```
 docs/                # Wiki, English (default locale)
-  roadmap.md         #   learning roadmap (stages 0–5)
-  foundations/       #   stage 0: ML / LLM background
-  agents/            #   stages 1–5: building agents
+  roadmap.md         #   learning roadmap (stages 1–9 + capstone)
+  agents/            #   articles, listed by stage
 docs/zh/             # Wiki, Simplified Chinese (same structure)
-projects/    # Learning projects, each a standalone uv project
-  _template/                 # template for new projects
-  foundations-gradient-descent/   # example: gradient descent from scratch
+projects/            # Learning projects, each a standalone uv project
+  _template/         #   template for new projects
+  <stage>-<topic>/   #   e.g. 02-tool-calling-loop, 03-react-agent
 ```
 
 ## Wiki
@@ -30,11 +29,12 @@ pnpm build
 Requires [uv](https://docs.astral.sh/uv/):
 
 ```bash
-cd projects/foundations-gradient-descent
+cd projects/<stage>-<topic>
 uv sync
-uv run python gradient_descent.py
-uv run pytest
+uv run pytest     # tests use a fake LLM provider, no API key needed
 ```
+
+See the [project list](https://tzrealm.github.io/ai-agents-lab/projects/) for what's planned.
 
 > 国内用户可设置 `UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple` 加速依赖下载。
 

@@ -10,8 +10,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
     nav: [
       { text: '首页', link: '/zh/' },
       { text: '学习路线', link: '/zh/roadmap' },
-      { text: '预备知识', link: '/zh/foundations/' },
-      { text: '构建 Agent', link: '/zh/agents/' },
+      { text: '文章', link: '/zh/agents/' },
       { text: '实践项目', link: '/zh/projects/' },
       { text: '术语表', link: '/zh/glossary' },
       { text: '关于', link: '/zh/guide/about' },
@@ -29,27 +28,8 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
       ],
       '/zh/': [
         { text: '学习路线', link: '/zh/roadmap' },
-        {
-          text: '阶段 0 · 预备知识',
-          collapsed: false,
-          items: [
-            { text: '概览', link: '/zh/foundations/' },
-            { text: 'Transformer 与注意力机制', link: '/zh/foundations/transformer' },
-          ],
-        },
-        {
-          text: '阶段 1–5 · 构建 Agent',
-          collapsed: false,
-          items: [{ text: '概览', link: '/zh/agents/' }],
-        },
-        {
-          text: '实践项目',
-          collapsed: false,
-          items: [
-            { text: '总览', link: '/zh/projects/' },
-            { text: '梯度下降实践', link: '/zh/projects/foundations-gradient-descent' },
-          ],
-        },
+        { text: '按阶段的文章', link: '/zh/agents/' },
+        { text: '实践项目', link: '/zh/projects/' },
         { text: '术语表', link: '/zh/glossary' },
       ],
     },

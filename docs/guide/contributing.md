@@ -13,11 +13,11 @@
 3. Add or edit Markdown under `docs/` (English) and `docs/zh/` (Simplified Chinese), and add sidebar entries in `docs/.vitepress/en.mts` / `zh.mts`
 4. Make sure `pnpm build` passes, then open a pull request
 
-Use [Transformers and Attention](/foundations/transformer) as a structural reference.
+Articles follow this structure: TL;DR → background and motivation → core concepts → code example → common misconceptions → discussion questions → references. Pick an unchecked topic from [Articles by Stage](/agents/).
 
 ## Adding a project
 
-1. Copy the template: `cp -r projects/_template projects/<section>-<topic>`
+1. Copy the template: `cp -r projects/_template projects/<stage>-<topic>` (e.g. `03-react-agent`)
 2. Update `name` in `pyproject.toml` and add dependencies with `uv add`
 3. Write the code and tests; make sure `uv run pytest` passes
 4. Write a companion article in `docs/projects/` (and `docs/zh/projects/`), embedding source with `<<< @/../projects/...`

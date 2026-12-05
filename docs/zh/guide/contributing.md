@@ -13,11 +13,11 @@
 3. 在 `docs/`（英文）和 `docs/zh/`（简体中文）下新增或修改 Markdown 文件，并在 `docs/.vitepress/en.mts` / `zh.mts` 的侧边栏中添加条目
 4. 确认 `pnpm build` 通过后提交 Pull Request
 
-文章结构可参考 [Transformer 与注意力机制](/zh/foundations/transformer)。
+文章结构：一句话总结 → 背景与动机 → 核心概念 → 代码示例 → 常见误区 → 讨论问题 → 参考资料。可以从[按阶段的文章](/zh/agents/)里挑一个未勾选的主题。
 
 ## 添加实践项目
 
-1. 复制模板：`cp -r projects/_template projects/<分区>-<主题>`
+1. 复制模板：`cp -r projects/_template projects/<阶段编号>-<主题>`（例如 `03-react-agent`）
 2. 修改 `pyproject.toml` 的 `name`，用 `uv add` 添加依赖
 3. 写代码和测试，确认 `uv run pytest` 通过
 4. 在 `docs/projects/`（及 `docs/zh/projects/`）写一篇实践文章，用 `<<< @/../projects/...` 引用源码

@@ -10,8 +10,7 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Roadmap', link: '/roadmap' },
-      { text: 'Foundations', link: '/foundations/' },
-      { text: 'Building Agents', link: '/agents/' },
+      { text: 'Articles', link: '/agents/' },
       { text: 'Projects', link: '/projects/' },
       { text: 'Glossary', link: '/glossary' },
       { text: 'About', link: '/guide/about' },
@@ -29,27 +28,8 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
       ],
       '/': [
         { text: 'Learning Roadmap', link: '/roadmap' },
-        {
-          text: 'Stage 0 · Foundations',
-          collapsed: false,
-          items: [
-            { text: 'Overview', link: '/foundations/' },
-            { text: 'Transformers and Attention', link: '/foundations/transformer' },
-          ],
-        },
-        {
-          text: 'Stages 1–5 · Building Agents',
-          collapsed: false,
-          items: [{ text: 'Overview', link: '/agents/' }],
-        },
-        {
-          text: 'Projects',
-          collapsed: false,
-          items: [
-            { text: 'All projects', link: '/projects/' },
-            { text: 'Gradient Descent in Practice', link: '/projects/foundations-gradient-descent' },
-          ],
-        },
+        { text: 'Articles by Stage', link: '/agents/' },
+        { text: 'Projects', link: '/projects/' },
         { text: 'Glossary', link: '/glossary' },
       ],
     },
