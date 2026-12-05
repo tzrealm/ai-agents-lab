@@ -45,7 +45,10 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
       '/agents/': [
         {
           text: 'AI Agents',
-          items: [{ text: 'Overview', link: '/agents/' }],
+          items: [
+            { text: 'Overview', link: '/agents/' },
+            { text: 'Learning Roadmap', link: '/agents/roadmap' },
+          ],
         },
       ],
       '/projects/': [

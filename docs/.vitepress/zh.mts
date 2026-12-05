@@ -45,7 +45,10 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
       '/zh/agents/': [
         {
           text: 'AI Agent',
-          items: [{ text: '概览', link: '/zh/agents/' }],
+          items: [
+            { text: '概览', link: '/zh/agents/' },
+            { text: '学习路线', link: '/zh/agents/roadmap' },
+          ],
         },
       ],
       '/zh/projects/': [
