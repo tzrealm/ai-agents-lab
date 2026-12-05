@@ -64,10 +64,13 @@ All free or free to audit.
 | DeepLearning.AI — *Agentic AI* (Andrew Ng), *AI Agents in LangGraph* | Free to audit; certificates are paid. The LangGraph course takes 2–3 hours |
 | Anthropic Academy (MCP courses) | Free; about 90 minutes to get started with MCP |
 
-## How this maps to AI Learning Lab
+## How this maps to AI Agents Lab
+
+Stage 0 lives in [Foundations](/foundations/); stages 1–5 live in [Building Agents](/agents/).
 
 | Stage | Wiki article (planned) | Project (planned) |
 |---|---|---|
+| 0 | [Transformers and Attention](/foundations/transformer) | [`foundations-gradient-descent`](/projects/foundations-gradient-descent) ✅ |
 | 1 | Tool use, RAG | `agents-rag-demo` |
 | 2 | ReAct | `agents-react-from-scratch` — pure Python, no framework |
 | 3 | MCP, frameworks | `agents-mcp-server`, `agents-langgraph-basics` |

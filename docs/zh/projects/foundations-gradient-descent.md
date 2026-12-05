@@ -2,7 +2,7 @@
 
 > **一句话总结**：沿着损失函数梯度的反方向一小步一小步地更新参数，就能逐渐逼近最优解。
 
-源码：[`projects/basics-gradient-descent`](https://github.com/tzrealm/ai-learning-lab/tree/main/projects/basics-gradient-descent)
+源码：[`projects/foundations-gradient-descent`](https://github.com/tzrealm/ai-agents-lab/tree/main/projects/foundations-gradient-descent)
 
 ## 核心公式
 
@@ -27,7 +27,7 @@ $$
 
 ## 完整代码
 
-<<< @/../projects/basics-gradient-descent/gradient_descent.py
+<<< @/../projects/foundations-gradient-descent/gradient_descent.py
 
 ## 运行结果
 

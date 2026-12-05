@@ -71,8 +71,11 @@ Hugging Face 在国内访问可能不稳定，可尝试其镜像站；Microsoft 
 
 ## 对应本站的内容规划
 
+阶段 0 位于[预备知识](/zh/foundations/)，阶段 1–5 位于[构建 Agent](/zh/agents/)。
+
 | 阶段 | Wiki 文章（计划） | 子项目（计划） |
 |---|---|---|
+| 0 | [Transformer 与注意力机制](/zh/foundations/transformer) | [`foundations-gradient-descent`](/zh/projects/foundations-gradient-descent) ✅ |
 | 1 | 工具调用、RAG | `agents-rag-demo` |
 | 2 | ReAct | `agents-react-from-scratch`——纯 Python，不用框架 |
 | 3 | MCP、框架对比 | `agents-mcp-server`、`agents-langgraph-basics` |

@@ -13,7 +13,7 @@
 3. 在 `docs/`（英文）和 `docs/zh/`（简体中文）下新增或修改 Markdown 文件，并在 `docs/.vitepress/en.mts` / `zh.mts` 的侧边栏中添加条目
 4. 确认 `pnpm build` 通过后提交 Pull Request
 
-文章结构可参考 [Transformer 与注意力机制](/zh/llm/transformer)。
+文章结构可参考 [Transformer 与注意力机制](/zh/foundations/transformer)。
 
 ## 添加实践项目
 

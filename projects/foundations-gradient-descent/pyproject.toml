@@ -1,5 +1,5 @@
 [project]
-name = "basics-gradient-descent"
+name = "foundations-gradient-descent"
 version = "0.1.0"
 description = "Gradient descent from scratch with NumPy"
 requires-python = ">=3.11"

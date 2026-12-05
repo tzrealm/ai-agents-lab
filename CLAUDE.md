@@ -1,6 +1,6 @@
-# AI Learning Lab — Claude Code guidelines
+# AI Agents Lab — Claude Code guidelines
 
-A repo for learning AI with friends and colleagues: **bilingual wiki notes** (VitePress, English default + Simplified Chinese) and **runnable learning projects** (Python).
+A repo for learning to build **AI agents** with friends and colleagues: **bilingual wiki notes** (VitePress, English default + Simplified Chinese) and **runnable learning projects** (Python). Content is organized around the learning roadmap in `docs/roadmap.md`.
 
 ## Repo layout
 
@@ -10,13 +10,15 @@ docs/                    # Wiki (VitePress); URL paths mirror file paths
     config.mts           # Shared config (base, markdown, search, locales)
     en.mts / zh.mts      # Per-locale nav, sidebar, and UI labels — maintained by hand
     shared.mts           # REPO URL constant
-  basics/ llm/ agents/   # English notes (default locale, served at /)
+  roadmap.md             # Learning roadmap — the entry point; stages 0–5
+  foundations/           # Stage 0: ML / LLM background
+  agents/                # Stages 1–5: building agents (the core of the site)
   projects/              # English companion article per project
   glossary.md
   zh/                    # Simplified Chinese mirror (served at /zh/), same structure as docs/
 projects/                # Learning projects; each one is a standalone uv project
   _template/             # Copy this to start a new project
-  <section>-<topic>/     # e.g. basics-gradient-descent, llm-mini-gpt, agents-rag-demo
+  <section>-<topic>/     # section is `foundations` or `agents`, e.g. foundations-gradient-descent, agents-react-from-scratch
 ```
 
 ## Commands
@@ -34,7 +36,7 @@ projects/                # Learning projects; each one is a standalone uv projec
 | Project READMEs, `CLAUDE.md`, commit messages, PR descriptions | English |
 
 - Every English page should have a Chinese counterpart at the same relative path under `docs/zh/`. When you add or change an English page, update the Chinese one in the same change. If a translation is deferred, create the zh page with a `::: info 翻译中` notice linking to the English page.
-- Internal links in zh pages must be prefixed with `/zh/` (e.g. `/zh/llm/transformer`).
+- Internal links in zh pages must be prefixed with `/zh/` (e.g. `/zh/foundations/transformer`).
 - In Chinese pages, write a term as "中文（English）" the first time it appears.
 - Code embedded with `<<< @/../projects/...` is shared by both locales — that's why code stays English.
 
@@ -57,7 +59,8 @@ projects/                # Learning projects; each one is a standalone uv projec
 
 ## Writing rules
 
-1. Theory articles follow `docs/llm/transformer.md`: TL;DR → background and motivation → core concepts → code example → common misconceptions → discussion questions → references
+0. Every new article or project belongs to a roadmap stage. Put it in the matching section (`foundations/` for stage 0, `agents/` for stages 1–5), tick it off in that section's `index.md`, and update the mapping table in `roadmap.md` (both locales)
+1. Theory articles follow `docs/foundations/transformer.md`: TL;DR → background and motivation → core concepts → code example → common misconceptions → discussion questions → references
 2. When adding an article, also update the sidebar, the section `index.md`, and `glossary.md` (both locales)
 3. Math with `$...$` / `$$...$$`; prefer Mermaid for diagrams, with labels in the page's language
 4. Cite original papers (arXiv) and reputable sources. Don't invent facts — mark anything uncertain as "TODO: verify" / "待核实"

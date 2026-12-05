@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "basics-gradient-descent"
+name = "foundations-gradient-descent"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

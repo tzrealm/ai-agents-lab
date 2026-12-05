@@ -2,32 +2,32 @@
 layout: home
 
 hero:
-  name: AI Learning Lab
-  text: Learn AI together
-  tagline: From ML fundamentals to LLMs and agents — clear notes plus runnable code
+  name: AI Agents Lab
+  text: Learn to build AI agents together
+  tagline: From LLM fundamentals to tool use, MCP, multi-agent systems, and production — clear notes plus runnable code
   image:
     src: /logo.svg
-    alt: AI Learning Lab
+    alt: AI Agents Lab
   actions:
     - theme: brand
-      text: Start reading
-      link: /basics/
+      text: Follow the roadmap
+      link: /roadmap
     - theme: alt
-      text: Contribute
-      link: /guide/contributing
+      text: Browse projects
+      link: /projects/
 
 features:
+  - icon: 🗺️
+    title: Learning Roadmap
+    details: Six stages from foundations to production, with design patterns and curated free resources.
+    link: /roadmap
   - icon: 📐
-    title: ML Basics
-    details: Linear algebra, probability, gradient descent, neural networks — build a solid foundation.
-    link: /basics/
-  - icon: 🧠
-    title: Large Language Models
-    details: Transformers, pre-training, fine-tuning, RLHF, inference optimization.
-    link: /llm/
+    title: Foundations
+    details: The ML and LLM background you need — gradient descent, Transformers, attention.
+    link: /foundations/
   - icon: 🤖
-    title: AI Agents
-    details: Tool use, planning, memory, multi-agent collaboration.
+    title: Building Agents
+    details: Tool use, RAG, the ReAct loop, MCP, frameworks, multi-agent patterns, evals.
     link: /agents/
   - icon: 🛠️
     title: Projects

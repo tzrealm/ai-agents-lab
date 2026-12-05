@@ -2,7 +2,7 @@
 
 > Hand-write gradient descent with NumPy to fit `y = w * x + b`, and build intuition for how learning rate and step count affect training.
 
-- **Related article**: [Gradient Descent in Practice](../../docs/projects/basics-gradient-descent.md) · [中文](../../docs/zh/projects/basics-gradient-descent.md)
+- **Related article**: [Gradient Descent in Practice](../../docs/projects/foundations-gradient-descent.md) · [中文](../../docs/zh/projects/foundations-gradient-descent.md)
 - **Prerequisites**: derivatives, mean squared error
 - **Learning goals**:
   - [ ] Derive the MSE gradients with respect to `w` and `b`
@@ -11,7 +11,7 @@
 ## Run
 
 ```bash
-cd projects/basics-gradient-descent
+cd projects/foundations-gradient-descent
 uv sync
 uv run python gradient_descent.py
 uv run pytest

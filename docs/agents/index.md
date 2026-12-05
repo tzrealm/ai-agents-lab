@@ -1,17 +1,32 @@
-# AI Agents
+# Building Agents
 
-AI agents: letting LLMs use tools, plan tasks, and interact with their environment.
+Stages 1–5 of the [roadmap](/roadmap) — the core of this site. Each stage pairs articles with a hands-on project.
 
-**Start here: [AI Agent Learning Roadmap](./roadmap)** — stages, design patterns, and recommended resources.
+## Stage 1 · LLM app basics
 
-## Planned articles
+- [ ] Tool use / function calling
+- [ ] Structured output
+- [ ] Retrieval-augmented generation (RAG) — project: `agents-rag-demo`
 
-Following the roadmap stages:
+## Stage 2 · A single agent
 
-- [ ] Stage 1 — Tool use / function calling
-- [ ] Stage 1 — Retrieval-augmented generation (RAG)
-- [ ] Stage 2 — ReAct: building an agent loop from scratch
-- [ ] Stage 3 — Model Context Protocol (MCP)
-- [ ] Stage 3 — Choosing a framework: LangGraph, CrewAI, AutoGen, smolagents
-- [ ] Stage 4 — Agent design patterns and multi-agent collaboration
-- [ ] Stage 5 — Evaluating and monitoring agents
+- [ ] ReAct: building an agent loop from scratch — project: `agents-react-from-scratch`
+- [ ] Memory: short-term context and long-term storage
+- [ ] Planning and error recovery
+
+## Stage 3 · Frameworks & protocols
+
+- [ ] Model Context Protocol (MCP) — project: `agents-mcp-server`
+- [ ] Choosing a framework: LangGraph, CrewAI, AutoGen, smolagents — project: `agents-langgraph-basics`
+
+## Stage 4 · Multi-agent & design patterns
+
+- [ ] Workflow patterns: chaining, routing, parallelization
+- [ ] Orchestrator-workers and evaluator-optimizer — project: `agents-research-assistant`
+- [ ] Human-in-the-loop
+
+## Stage 5 · Production (AgentOps)
+
+- [ ] Evaluating agents
+- [ ] Tracing, cost, and latency
+- [ ] Safety: permissions and prompt injection

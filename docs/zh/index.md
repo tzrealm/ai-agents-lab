@@ -2,32 +2,32 @@
 layout: home
 
 hero:
-  name: AI 学习实验室
-  text: 一起学习人工智能
-  tagline: 从机器学习基础到大语言模型与 Agent —— 中文笔记 + 可运行代码
+  name: AI Agent 实验室
+  text: 一起学习构建 AI Agent
+  tagline: 从大模型基础到工具调用、MCP、多 Agent 协作与生产部署 —— 笔记 + 可运行代码
   image:
     src: /logo.svg
-    alt: AI 学习实验室
+    alt: AI Agent 实验室
   actions:
     - theme: brand
-      text: 开始阅读
-      link: /zh/basics/
+      text: 按学习路线开始
+      link: /zh/roadmap
     - theme: alt
-      text: 如何参与
-      link: /zh/guide/contributing
+      text: 浏览实践项目
+      link: /zh/projects/
 
 features:
+  - icon: 🗺️
+    title: 学习路线
+    details: 从预备知识到生产部署的 6 个阶段，附设计模式和精选免费资源。
+    link: /zh/roadmap
   - icon: 📐
-    title: 机器学习基础
-    details: 线性代数、概率、梯度下降、神经网络——打好地基。
-    link: /zh/basics/
-  - icon: 🧠
-    title: 大语言模型
-    details: Transformer、预训练、微调、RLHF、推理优化。
-    link: /zh/llm/
+    title: 预备知识
+    details: 学 Agent 需要的机器学习与大模型背景——梯度下降、Transformer、注意力机制。
+    link: /zh/foundations/
   - icon: 🤖
-    title: AI Agent
-    details: 工具调用、规划、记忆、多智能体协作。
+    title: 构建 Agent
+    details: 工具调用、RAG、ReAct 循环、MCP、框架、多 Agent 模式、评估。
     link: /zh/agents/
   - icon: 🛠️
     title: 实践项目

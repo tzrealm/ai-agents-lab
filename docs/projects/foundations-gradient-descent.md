@@ -2,7 +2,7 @@
 
 > **TL;DR**: Take small steps against the gradient of the loss, and the parameters gradually approach the optimum.
 
-Source: [`projects/basics-gradient-descent`](https://github.com/tzrealm/ai-learning-lab/tree/main/projects/basics-gradient-descent)
+Source: [`projects/foundations-gradient-descent`](https://github.com/tzrealm/ai-agents-lab/tree/main/projects/foundations-gradient-descent)
 
 ## Key formulas
 
@@ -27,7 +27,7 @@ $$
 
 ## Full code
 
-<<< @/../projects/basics-gradient-descent/gradient_descent.py
+<<< @/../projects/foundations-gradient-descent/gradient_descent.py
 
 ## Output
 

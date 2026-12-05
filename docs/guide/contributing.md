@@ -13,7 +13,7 @@
 3. Add or edit Markdown under `docs/` (English) and `docs/zh/` (Simplified Chinese), and add sidebar entries in `docs/.vitepress/en.mts` / `zh.mts`
 4. Make sure `pnpm build` passes, then open a pull request
 
-Use [Transformers and Attention](/llm/transformer) as a structural reference.
+Use [Transformers and Attention](/foundations/transformer) as a structural reference.
 
 ## Adding a project
 

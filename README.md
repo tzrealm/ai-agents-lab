@@ -1,22 +1,27 @@
-# AI Learning Lab
+# AI Agents Lab
 
-Learn AI together: **notes** (a bilingual [VitePress](https://vitepress.dev/) wiki — English by default, with 简体中文) plus **runnable code** (standalone Python projects).
+Learn to build **AI agents** together: **notes** (a bilingual [VitePress](https://vitepress.dev/) wiki — English by default, with 简体中文) plus **runnable code** (standalone Python projects), organized around a [learning roadmap](https://tzrealm.github.io/ai-agents-lab/roadmap).
+
+🌐 Site: https://tzrealm.github.io/ai-agents-lab/ · [中文](https://tzrealm.github.io/ai-agents-lab/zh/)
 
 ## Layout
 
 ```
-docs/        # Wiki, English (default locale)
-docs/zh/     # Wiki, Simplified Chinese
+docs/                # Wiki, English (default locale)
+  roadmap.md         #   learning roadmap (stages 0–5)
+  foundations/       #   stage 0: ML / LLM background
+  agents/            #   stages 1–5: building agents
+docs/zh/             # Wiki, Simplified Chinese (same structure)
 projects/    # Learning projects, each a standalone uv project
   _template/                 # template for new projects
-  basics-gradient-descent/   # example: gradient descent from scratch
+  foundations-gradient-descent/   # example: gradient descent from scratch
 ```
 
 ## Wiki
 
 ```bash
 pnpm install
-pnpm dev      # http://localhost:5173/ai-learning-lab/   (Chinese: /ai-learning-lab/zh/)
+pnpm dev      # http://localhost:5173/ai-agents-lab/   (Chinese: /ai-agents-lab/zh/)
 pnpm build
 ```
 
@@ -25,7 +30,7 @@ pnpm build
 Requires [uv](https://docs.astral.sh/uv/):
 
 ```bash
-cd projects/basics-gradient-descent
+cd projects/foundations-gradient-descent
 uv sync
 uv run python gradient_descent.py
 uv run pytest

@@ -3,15 +3,15 @@ import { REPO } from './shared.mts'
 
 export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
   lang: 'en-US',
-  title: 'AI Learning Lab',
-  description: 'Learn AI together: notes plus runnable code',
+  title: 'AI Agents Lab',
+  description: 'Learn to build AI agents together: notes plus runnable code',
 
   themeConfig: {
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'ML Basics', link: '/basics/' },
-      { text: 'LLMs', link: '/llm/' },
-      { text: 'AI Agents', link: '/agents/' },
+      { text: 'Roadmap', link: '/roadmap' },
+      { text: 'Foundations', link: '/foundations/' },
+      { text: 'Building Agents', link: '/agents/' },
       { text: 'Projects', link: '/projects/' },
       { text: 'Glossary', link: '/glossary' },
       { text: 'About', link: '/guide/about' },
@@ -27,38 +27,30 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
           ],
         },
       ],
-      '/basics/': [
+      '/': [
+        { text: 'Learning Roadmap', link: '/roadmap' },
         {
-          text: 'ML Basics',
-          items: [{ text: 'Overview', link: '/basics/' }],
-        },
-      ],
-      '/llm/': [
-        {
-          text: 'Large Language Models',
+          text: 'Stage 0 · Foundations',
+          collapsed: false,
           items: [
-            { text: 'Overview', link: '/llm/' },
-            { text: 'Transformers and Attention', link: '/llm/transformer' },
+            { text: 'Overview', link: '/foundations/' },
+            { text: 'Transformers and Attention', link: '/foundations/transformer' },
           ],
         },
-      ],
-      '/agents/': [
         {
-          text: 'AI Agents',
-          items: [
-            { text: 'Overview', link: '/agents/' },
-            { text: 'Learning Roadmap', link: '/agents/roadmap' },
-          ],
+          text: 'Stages 1–5 · Building Agents',
+          collapsed: false,
+          items: [{ text: 'Overview', link: '/agents/' }],
         },
-      ],
-      '/projects/': [
         {
           text: 'Projects',
+          collapsed: false,
           items: [
             { text: 'All projects', link: '/projects/' },
-            { text: 'Gradient Descent in Practice', link: '/projects/basics-gradient-descent' },
+            { text: 'Gradient Descent in Practice', link: '/projects/foundations-gradient-descent' },
           ],
         },
+        { text: 'Glossary', link: '/glossary' },
       ],
     },
 
@@ -71,7 +63,7 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
 
     footer: {
       message: 'Content licensed under CC BY-NC-SA 4.0',
-      copyright: '© AI Learning Lab contributors',
+      copyright: '© AI Agents Lab contributors',
     },
   },
 }

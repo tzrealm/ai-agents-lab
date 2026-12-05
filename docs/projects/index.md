@@ -1,10 +1,10 @@
 # Projects
 
-Every topic has runnable code in the repo's [`projects/`](https://github.com/tzrealm/ai-learning-lab/tree/main/projects) directory.
+Every topic has runnable code in the repo's [`projects/`](https://github.com/tzrealm/ai-agents-lab/tree/main/projects) directory.
 
 | Project | Section | What it covers | Dependencies |
 |---|---|---|---|
-| [Gradient Descent from Scratch](./basics-gradient-descent) | ML Basics | Hand-written gradient descent for linear regression with NumPy | numpy |
+| [Gradient Descent from Scratch](./foundations-gradient-descent) | Foundations | Hand-written gradient descent for linear regression with NumPy | numpy |
 
 ## How to run
 

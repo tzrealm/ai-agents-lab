@@ -1,10 +1,10 @@
 # 实践项目
 
-每个学习主题都配有可运行的代码，位于仓库的 [`projects/`](https://github.com/tzrealm/ai-learning-lab/tree/main/projects) 目录。
+每个学习主题都配有可运行的代码，位于仓库的 [`projects/`](https://github.com/tzrealm/ai-agents-lab/tree/main/projects) 目录。
 
 | 项目 | 分区 | 内容 | 依赖 |
 |---|---|---|---|
-| [从零实现梯度下降](./basics-gradient-descent) | 机器学习基础 | NumPy 手写梯度下降拟合线性回归 | numpy |
+| [从零实现梯度下降](./foundations-gradient-descent) | 预备知识 | NumPy 手写梯度下降拟合线性回归 | numpy |
 
 ## 如何运行
 

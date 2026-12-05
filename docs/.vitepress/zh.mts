@@ -3,15 +3,15 @@ import { REPO } from './shared.mts'
 
 export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
   lang: 'zh-CN',
-  title: 'AI 学习实验室',
-  description: '一起学习人工智能：中文笔记 + 可运行代码',
+  title: 'AI Agent 实验室',
+  description: '一起学习构建 AI Agent：笔记 + 可运行代码',
 
   themeConfig: {
     nav: [
       { text: '首页', link: '/zh/' },
-      { text: '机器学习基础', link: '/zh/basics/' },
-      { text: '大语言模型', link: '/zh/llm/' },
-      { text: 'AI Agent', link: '/zh/agents/' },
+      { text: '学习路线', link: '/zh/roadmap' },
+      { text: '预备知识', link: '/zh/foundations/' },
+      { text: '构建 Agent', link: '/zh/agents/' },
       { text: '实践项目', link: '/zh/projects/' },
       { text: '术语表', link: '/zh/glossary' },
       { text: '关于', link: '/zh/guide/about' },
@@ -27,38 +27,30 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
           ],
         },
       ],
-      '/zh/basics/': [
+      '/zh/': [
+        { text: '学习路线', link: '/zh/roadmap' },
         {
-          text: '机器学习基础',
-          items: [{ text: '概览', link: '/zh/basics/' }],
-        },
-      ],
-      '/zh/llm/': [
-        {
-          text: '大语言模型',
+          text: '阶段 0 · 预备知识',
+          collapsed: false,
           items: [
-            { text: '概览', link: '/zh/llm/' },
-            { text: 'Transformer 与注意力机制', link: '/zh/llm/transformer' },
+            { text: '概览', link: '/zh/foundations/' },
+            { text: 'Transformer 与注意力机制', link: '/zh/foundations/transformer' },
           ],
         },
-      ],
-      '/zh/agents/': [
         {
-          text: 'AI Agent',
-          items: [
-            { text: '概览', link: '/zh/agents/' },
-            { text: '学习路线', link: '/zh/agents/roadmap' },
-          ],
+          text: '阶段 1–5 · 构建 Agent',
+          collapsed: false,
+          items: [{ text: '概览', link: '/zh/agents/' }],
         },
-      ],
-      '/zh/projects/': [
         {
           text: '实践项目',
+          collapsed: false,
           items: [
             { text: '总览', link: '/zh/projects/' },
-            { text: '梯度下降实践', link: '/zh/projects/basics-gradient-descent' },
+            { text: '梯度下降实践', link: '/zh/projects/foundations-gradient-descent' },
           ],
         },
+        { text: '术语表', link: '/zh/glossary' },
       ],
     },
 
@@ -79,7 +71,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
 
     footer: {
       message: '内容采用 CC BY-NC-SA 4.0 协议共享',
-      copyright: '© AI 学习实验室贡献者',
+      copyright: '© AI Agent 实验室贡献者',
     },
   },
 }

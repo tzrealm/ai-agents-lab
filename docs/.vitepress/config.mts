@@ -5,7 +5,7 @@ import { zh, zhSearch } from './zh.mts'
 import { REPO } from './shared.mts'
 
 // GitHub Pages project sites live under /<repo>/. Set BASE=/ when using a custom domain.
-const base = (process.env.BASE ?? '/ai-learning-lab/') as `/${string}/` | '/'
+const base = (process.env.BASE ?? '/ai-agents-lab/') as `/${string}/` | '/'
 
 export default withMermaid(
   defineConfig({
