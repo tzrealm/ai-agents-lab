@@ -1,0 +1,19 @@
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large artifacts: datasets and model weights don't belong in git
+data/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.ckpt

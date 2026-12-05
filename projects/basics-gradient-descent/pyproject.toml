@@ -1,0 +1,20 @@
+[project]
+name = "basics-gradient-descent"
+version = "0.1.0"
+description = "Gradient descent from scratch with NumPy"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+# Always resolve from public PyPI so the lockfile works for everyone
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
