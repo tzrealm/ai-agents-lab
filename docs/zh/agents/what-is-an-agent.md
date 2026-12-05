@@ -1,0 +1,94 @@
+# 什么是 Agent
+
+> **一句话总结**：Agent 是在循环中使用工具、根据观察结果自己决定下一步、直到完成目标的大模型。它的本质不在于工具或框架，而在于**由模型掌控流程**。
+
+## 背景与动机
+
+普通的 LLM 调用是一次性的：输入文本，输出文本。它没法核实事实、运行代码，也发现不了自己第一次答错了。而很多真实任务——修一个 bug、调研一个问题、处理一张客服工单——都需要好几步，而且步数和顺序事先无法确定。Agent 就是为这类开放式任务而生的。
+
+## 核心概念
+
+### 一个实用的定义
+
+Anthropic 的 [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) 把 Agent 定义为：由 LLM **动态地主导自身流程和工具使用**、自行掌控如何完成任务的系统。落到实践中，Agent 通常就是：
+
+> 一个大模型，使用工具，在循环中，根据环境的反馈行动。
+
+### Agent 循环
+
+```mermaid
+flowchart LR
+    G[目标] --> T[思考<br/>决定下一步]
+    T --> A[行动<br/>调用工具]
+    A --> O[观察<br/>读取结果]
+    O --> T
+    T -->|达成目标| D[完成]
+```
+
+每一轮，模型查看目前为止的全部信息（目标、之前的行动、工具结果），然后二选一：再调用一个工具，或者停下来给出答案。这种推理与行动交替进行的模式由 ReAct 论文（[Yao et al., 2022](https://arxiv.org/abs/2210.03629)）推广开来。
+
+### 是一个光谱，而不是非此即彼
+
+| 层级 | 模型决定什么 | 例子 |
+|---|---|---|
+| 单次 LLM 调用 | 只决定回答的文字 | 总结这封邮件 |
+| LLM + 一次工具调用 | 是否调用工具、用什么参数 | "巴黎天气怎么样？" → 天气 API |
+| 工作流（Workflow） | 每一步的内容；步骤由**你的代码**固定 | 起草 → 翻译 → 校对的流水线 |
+| Agent | **走哪些步骤、按什么顺序、何时停止** | "找到并修复失败的测试" |
+
+自主程度是一个可调的旋钮，只有任务需要时才调高——见[工作流与 Agent 的区别](./workflow-vs-agent)。
+
+### 目前 Agent 擅长的场景
+
+- **Coding Agent**（如 Claude Code、OpenAI Codex CLI）：环境能给出快速、客观的反馈——代码能不能编译、测试过没过。
+- **研究型 Agent**：搜索、阅读、顺藤摸瓜、综合结论。
+- **运维与客服**：跨多个系统排查问题，然后执行有边界的操作。
+
+它们的共同点：路径事先不可知，但有清晰的进展信号。
+
+## 代码示例
+
+整个思路几行代码就能表达。下面的 `llm` 和 `tools` 是占位符，阶段 2 会实现真实版本。
+
+```python
+def run_agent(goal, llm, tools, max_steps=10):
+    messages = [{"role": "user", "content": goal}]
+    for _ in range(max_steps):
+        reply = llm(messages, tools=tools)       # model decides the next step
+        messages.append(reply)
+        if not reply.tool_calls:                 # no tool requested -> done
+            return reply.text
+        for call in reply.tool_calls:            # act, then observe
+            result = tools[call.name](**call.arguments)
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+    raise RuntimeError("Step limit reached without finishing")
+```
+
+注意循环本身非常简单。真正难的部分——`messages` 里放什么、工具怎么设计、何时停止、允许 Agent 做什么——都在循环之外。这正是学习路线后续阶段要讲的内容。
+
+## 常见误区
+
+::: warning "Agent 就是一个框架"
+LangGraph、CrewAI 等是*构建* Agent 的工具。Agent 是循环本身以及模型做出的决策，用纯 Python 就能写。
+:::
+
+::: warning "自主程度越高越好"
+自主性的代价是可预测性、延迟和费用。如果能把步骤写下来，工作流通常是更好的选择。
+:::
+
+::: warning "加了人设的聊天机器人就是 Agent"
+只会回话的聊天机器人既没有主导流程，也没有作用于环境。工具加上由模型驱动的循环，才构成 Agent。
+:::
+
+## 讨论问题
+
+- 从你自己的工作里挑一个任务，它在自主程度光谱上处于哪个位置？为什么？
+- 为什么 Coding Agent 比订机票之类的 Agent 效果更好？
+- 在代码示例中，如果去掉 `max_steps`，可能会出什么问题？
+
+## 参考资料
+
+- Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- Yao et al., *ReAct: Synergizing Reasoning and Acting in Language Models*, 2022. [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)
+- Lilian Weng, [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/), 2023
+- Zero2Agent，[什么是 Agent](https://onefly.top/zero2Agent/learn-agent-basic/01-what-is-an-agent/index.html)

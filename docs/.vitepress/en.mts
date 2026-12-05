@@ -29,6 +29,16 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
       '/': [
         { text: 'Learning Roadmap', link: '/roadmap' },
         { text: 'Articles by Stage', link: '/agents/' },
+        {
+          text: 'Stage 1 · Core concepts',
+          collapsed: false,
+          items: [
+            { text: 'What Is an Agent', link: '/agents/what-is-an-agent' },
+            { text: 'Workflows vs Agents', link: '/agents/workflow-vs-agent' },
+            { text: 'Core Components', link: '/agents/core-components' },
+            { text: 'Why Demos Break', link: '/agents/why-demos-break' },
+          ],
+        },
         { text: 'Projects', link: '/projects/' },
         { text: 'Glossary', link: '/glossary' },
       ],

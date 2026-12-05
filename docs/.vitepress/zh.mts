@@ -29,6 +29,16 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
       '/zh/': [
         { text: '学习路线', link: '/zh/roadmap' },
         { text: '按阶段的文章', link: '/zh/agents/' },
+        {
+          text: '阶段 1 · 核心概念',
+          collapsed: false,
+          items: [
+            { text: '什么是 Agent', link: '/zh/agents/what-is-an-agent' },
+            { text: '工作流与 Agent 的区别', link: '/zh/agents/workflow-vs-agent' },
+            { text: 'Agent 的核心组成', link: '/zh/agents/core-components' },
+            { text: '为什么 Demo 一落地就不稳定', link: '/zh/agents/why-demos-break' },
+          ],
+        },
         { text: '实践项目', link: '/zh/projects/' },
         { text: '术语表', link: '/zh/glossary' },
       ],

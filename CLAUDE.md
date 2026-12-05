@@ -61,7 +61,7 @@ projects/                # Learning projects; each one is a standalone uv projec
 
 0. Every new article or project belongs to a roadmap stage (`docs/roadmap.md`). Put articles in `agents/`, tick them off and link them in `agents/index.md`, and keep `roadmap.md` consistent (both locales). If a new topic doesn't fit any stage, update the roadmap first
 1. Articles follow: TL;DR → background and motivation → core concepts → code example → common misconceptions → discussion questions → references
-2. When adding an article, also update `agents/index.md` and `glossary.md` (both locales); add a sidebar entry only for top-level pages
+2. When adding an article, also update `agents/index.md`, `glossary.md`, and the sidebar in `en.mts` / `zh.mts` — articles go under a `Stage N · <theme>` group, in reading order (both locales)
 3. Math with `$...$` / `$$...$$`; prefer Mermaid for diagrams, with labels in the page's language
 4. Cite original papers (arXiv) and reputable sources. Don't invent facts — mark anything uncertain as "TODO: verify" / "待核实"
 5. Technical content only: no politics or current-affairs topics, and **no company-internal information** of any kind (this is a public site)

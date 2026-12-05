@@ -4,10 +4,10 @@
 
 ## 阶段 1 · 核心概念
 
-- [ ] 什么是 Agent
-- [ ] 工作流（Workflow）与 Agent 的区别
-- [ ] 核心组成：Agent = LLM + Context + Tools
-- [ ] 为什么 Agent Demo 一落地就不稳定
+- [x] [什么是 Agent](./what-is-an-agent)
+- [x] [工作流（Workflow）与 Agent 的区别](./workflow-vs-agent)
+- [x] [核心组成：Agent = LLM + Context + Tools](./core-components)
+- [x] [为什么 Agent Demo 一落地就不稳定](./why-demos-break)
 
 ## 阶段 2 · LLM API 与工具调用
 

@@ -4,10 +4,10 @@ Articles follow the [learning roadmap](/roadmap). Each stage pairs articles with
 
 ## Stage 1 · Core concepts
 
-- [ ] What is an agent
-- [ ] Workflows vs agents
-- [ ] Core components: Agent = LLM + Context + Tools
-- [ ] Why agent demos break in production
+- [x] [What is an agent](./what-is-an-agent)
+- [x] [Workflows vs agents](./workflow-vs-agent)
+- [x] [Core components: Agent = LLM + Context + Tools](./core-components)
+- [x] [Why agent demos break in production](./why-demos-break)
 
 ## Stage 2 · LLM APIs & tool calling
 
