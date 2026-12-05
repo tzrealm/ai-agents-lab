@@ -30,18 +30,18 @@ flowchart TD
     S8 --> C[Capstone project]
 ```
 
-| Stage | Theme | Hands-on project | Rough duration |
-|---|---|---|---|
-| 1 | Core concepts | — | 1 week |
-| 2 | LLM APIs & tool calling | [`02-tool-calling-loop`](/projects/02-tool-calling-loop) | 1–2 weeks |
-| 3 | Single agent: loop, context, memory | [`03-react-agent`](/projects/03-react-agent) | 2–3 weeks |
-| 4 | RAG & knowledge | [`04-rag-pipeline`](/projects/04-rag-pipeline) | 2 weeks |
-| 5 | Tool ecosystem & frameworks | [`05-mcp-server`](/projects/05-mcp-server), [`05-langgraph-basics`](/projects/05-langgraph-basics) | 3 weeks |
-| 6 | Multi-agent & design patterns | [`06-research-assistant`](/projects/06-research-assistant) | 2–3 weeks |
-| 7 | Coding agents & harness internals | [`07-mini-coding-agent`](/projects/07-mini-coding-agent) | 3–4 weeks |
-| 8 | Production: evals, security, infra | [`08-agent-evals`](/projects/08-agent-evals) | 2–3 weeks |
-| 9 | Advanced topics (optional) | pick one | ongoing |
-| ★ | Capstone | `capstone-*` | 4+ weeks |
+| Stage | Theme | Hands-on project |
+|---|---|---|
+| 1 | Core concepts | — |
+| 2 | LLM APIs & tool calling | [`02-tool-calling-loop`](/projects/02-tool-calling-loop) |
+| 3 | Single agent: loop, context, memory | [`03-react-agent`](/projects/03-react-agent) |
+| 4 | RAG & knowledge | [`04-rag-pipeline`](/projects/04-rag-pipeline) |
+| 5 | Tool ecosystem & frameworks | [`05-mcp-server`](/projects/05-mcp-server), [`05-langgraph-basics`](/projects/05-langgraph-basics) |
+| 6 | Multi-agent & design patterns | [`06-research-assistant`](/projects/06-research-assistant) |
+| 7 | Coding agents & harness internals | [`07-mini-coding-agent`](/projects/07-mini-coding-agent) |
+| 8 | Production: evals, security, infra | [`08-agent-evals`](/projects/08-agent-evals) |
+| 9 | Advanced topics (optional) | pick one |
+| ★ | Capstone | `capstone-*` |
 
 ## Stage 1 · Core concepts
 

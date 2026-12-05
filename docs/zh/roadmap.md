@@ -30,18 +30,18 @@ flowchart TD
     S8 --> C[毕业项目]
 ```
 
-| 阶段 | 主题 | 实践项目 | 参考时长 |
-|---|---|---|---|
-| 1 | 核心概念 | — | 1 周 |
-| 2 | LLM API 与工具调用 | [`02-tool-calling-loop`](/zh/projects/02-tool-calling-loop) | 1–2 周 |
-| 3 | 单 Agent：循环、上下文与记忆 | [`03-react-agent`](/zh/projects/03-react-agent) | 2–3 周 |
-| 4 | RAG 与知识 | [`04-rag-pipeline`](/zh/projects/04-rag-pipeline) | 2 周 |
-| 5 | 工具生态与框架 | [`05-mcp-server`](/zh/projects/05-mcp-server)、[`05-langgraph-basics`](/zh/projects/05-langgraph-basics) | 3 周 |
-| 6 | 多 Agent 与设计模式 | [`06-research-assistant`](/zh/projects/06-research-assistant) | 2–3 周 |
-| 7 | Coding Agent 与 Harness 剖析 | [`07-mini-coding-agent`](/zh/projects/07-mini-coding-agent) | 3–4 周 |
-| 8 | 生产化：评估、安全、基础设施 | [`08-agent-evals`](/zh/projects/08-agent-evals) | 2–3 周 |
-| 9 | 进阶专题（选学） | 任选一个 | 持续 |
-| ★ | 毕业项目 | `capstone-*` | 4 周以上 |
+| 阶段 | 主题 | 实践项目 |
+|---|---|---|
+| 1 | 核心概念 | — |
+| 2 | LLM API 与工具调用 | [`02-tool-calling-loop`](/zh/projects/02-tool-calling-loop) |
+| 3 | 单 Agent：循环、上下文与记忆 | [`03-react-agent`](/zh/projects/03-react-agent) |
+| 4 | RAG 与知识 | [`04-rag-pipeline`](/zh/projects/04-rag-pipeline) |
+| 5 | 工具生态与框架 | [`05-mcp-server`](/zh/projects/05-mcp-server)、[`05-langgraph-basics`](/zh/projects/05-langgraph-basics) |
+| 6 | 多 Agent 与设计模式 | [`06-research-assistant`](/zh/projects/06-research-assistant) |
+| 7 | Coding Agent 与 Harness 剖析 | [`07-mini-coding-agent`](/zh/projects/07-mini-coding-agent) |
+| 8 | 生产化：评估、安全、基础设施 | [`08-agent-evals`](/zh/projects/08-agent-evals) |
+| 9 | 进阶专题（选学） | 任选一个 |
+| ★ | 毕业项目 | `capstone-*` |
 
 ## 阶段 1 · 核心概念
 

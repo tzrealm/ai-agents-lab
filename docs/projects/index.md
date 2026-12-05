@@ -2,16 +2,16 @@
 
 Every roadmap stage has a hands-on project in the repo's [`projects/`](https://github.com/tzrealm/ai-agents-lab/tree/main/projects) directory. Project directories are prefixed with their stage number.
 
-| Project | Stage | What you'll build | Status |
-|---|---|---|---|
-| [`02-tool-calling-loop`](./02-tool-calling-loop) | 2 | A complete tool-calling loop: calculator/weather/unit tools, parallel calls, is_error results, step limit; deterministic fake LLM plus optional Anthropic provider | Ready |
-| [`03-react-agent`](./03-react-agent) | 3 | A ReAct agent from scratch with budgets, loop detection, a todo planner, short-term memory, and two-stage context compaction | Ready |
-| [`04-rag-pipeline`](./04-rag-pipeline) | 4 | Offline RAG from scratch: chunking, BM25, TF-IDF vectors, RRF hybrid search, cited answers, then agentic retrieval via a search tool | Ready |
-| [`05-mcp-server`](./05-mcp-server) | 5 | A safe MCP server (Python SDK 2.x `MCPServer`): sandboxed notes tools, text stats, unit converter, resources, a prompt, in-process client tests | Ready |
-| [`05-langgraph-basics`](./05-langgraph-basics) | 5 | The stage 3 ReAct agent as a LangGraph `StateGraph`: agent/tool nodes, conditional edge, step cap, approval interrupt, checkpointer, fan-out/fan-in | Ready |
-| [`06-research-assistant`](./06-research-assistant) | 6 | An orchestrator that plans subtasks, runs isolated research subagents in parallel over an offline corpus, refines the draft with an evaluator loop, and asks for human approval | Ready |
-| [`07-mini-coding-agent`](./07-mini-coding-agent) | 7 | A minimal coding agent: workspace-confined file and shell tools, an allow/ask/deny permission gate, an append-only JSONL session log with resume, context compaction, and budgets | Ready |
-| [`08-agent-evals`](./08-agent-evals) | 8 | An eval harness: YAML eval set, outcome/trajectory/LLM-judge graders, pass@k and pass^k over repeated trials, JSONL tracing, and a CI regression gate | Ready |
+| Project | Stage | What you'll build |
+|---|---|---|
+| [`02-tool-calling-loop`](./02-tool-calling-loop) | 2 | A complete tool-calling loop: calculator/weather/unit tools, parallel calls, is_error results, step limit; deterministic fake LLM plus optional Anthropic provider |
+| [`03-react-agent`](./03-react-agent) | 3 | A ReAct agent from scratch with budgets, loop detection, a todo planner, short-term memory, and two-stage context compaction |
+| [`04-rag-pipeline`](./04-rag-pipeline) | 4 | Offline RAG from scratch: chunking, BM25, TF-IDF vectors, RRF hybrid search, cited answers, then agentic retrieval via a search tool |
+| [`05-mcp-server`](./05-mcp-server) | 5 | A safe MCP server (Python SDK 2.x `MCPServer`): sandboxed notes tools, text stats, unit converter, resources, a prompt, in-process client tests |
+| [`05-langgraph-basics`](./05-langgraph-basics) | 5 | The stage 3 ReAct agent as a LangGraph `StateGraph`: agent/tool nodes, conditional edge, step cap, approval interrupt, checkpointer, fan-out/fan-in |
+| [`06-research-assistant`](./06-research-assistant) | 6 | An orchestrator that plans subtasks, runs isolated research subagents in parallel over an offline corpus, refines the draft with an evaluator loop, and asks for human approval |
+| [`07-mini-coding-agent`](./07-mini-coding-agent) | 7 | A minimal coding agent: workspace-confined file and shell tools, an allow/ask/deny permission gate, an append-only JSONL session log with resume, context compaction, and budgets |
+| [`08-agent-evals`](./08-agent-evals) | 8 | An eval harness: YAML eval set, outcome/trajectory/LLM-judge graders, pass@k and pass^k over repeated trials, JSONL tracing, and a CI regression gate |
 
 ## How to run
 
