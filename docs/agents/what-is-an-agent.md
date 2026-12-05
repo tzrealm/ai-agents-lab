@@ -1,6 +1,6 @@
 # What Is an Agent
 
-> **TL;DR**: An agent is an LLM that uses tools in a loop, deciding its own next step from what it observes, until the goal is done. The defining trait isn't the tools or the framework — it's that **the model controls the flow**.
+> **TL;DR**: An agent is a system whose flow is directed by an LLM: the model calls tools in a loop, decides its own next step from environmental feedback, and keeps going until the goal is done or a stopping condition (such as a step limit) kicks in. The defining trait isn't the tools or the framework — it's that **the model controls the flow**.
 
 ## Background and motivation
 
@@ -13,6 +13,8 @@ A plain LLM call is one-shot: text in, text out. It can't check a fact, run code
 Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) defines agents as systems where LLMs **dynamically direct their own processes and tool usage**, keeping control over how they accomplish a task. In practice an agent is usually just:
 
 > an LLM, using tools, in a loop, based on feedback from its environment.
+
+Simon Willison's [shorter version](https://simonwillison.net/2025/Sep/18/agents/) says the same: an LLM agent *runs tools in a loop to achieve a goal*. "To achieve a goal" implies the loop isn't infinite: it ends when the task is complete or when the harness enforces a stopping condition such as a maximum number of iterations.
 
 ### The agent loop
 
@@ -89,6 +91,7 @@ A chatbot that only talks back isn't directing a process or acting on an environ
 ## References
 
 - Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- Simon Willison, [I think "agent" may finally have a widely enough agreed upon definition to be useful jargon now](https://simonwillison.net/2025/Sep/18/agents/), 2025
 - Yao et al., *ReAct: Synergizing Reasoning and Acting in Language Models*, 2022. [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)
 - Lilian Weng, [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/), 2023
 - Zero2Agent, [什么是 Agent](https://onefly.top/zero2Agent/learn-agent-basic/01-what-is-an-agent/index.html) (Chinese)

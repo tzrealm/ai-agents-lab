@@ -6,7 +6,7 @@
 |---|---|---|---|
 | A2A (Agent2Agent) | Agent2Agent 协议 | 让不同团队、不同框架构建的 Agent 以不透明服务的方式互相通信的开放协议（Agent Card、Task、Message、Artifact） | [Agent 团队与通信协议](/zh/agents/agent-teams) |
 | ACP (Agent Client Protocol) | 智能体客户端协议 | 让前端（IDE、网页界面）驱动不同 Agent Harness 的协议 | [开源 Harness 对比](/zh/agents/open-source-harnesses) |
-| Agent | 智能体 | 在循环中自己决定下一步行动、直到完成目标的大模型 | [什么是 Agent](/zh/agents/what-is-an-agent) |
+| Agent | 智能体 | 由大模型在循环中调用工具、自己决定下一步，直到完成目标或触发停止条件的系统 | [什么是 Agent](/zh/agents/what-is-an-agent) |
 | Agentic RAG | 智能体式 RAG | 把检索作为工具，由 Agent 决定何时检索、检索什么、检索几次 | [Agentic RAG 与记忆架构](/zh/agents/agentic-rag-memory) |
 | Agentic System | 智能体系统 | 工作流和 Agent 的统称 | [工作流与 Agent 的区别](/zh/agents/workflow-vs-agent) |
 | Approval Policy | 审批策略 | 规定 Harness 在执行操作前何时暂停等待人工确认（如 Codex 的 `on-request` / `never`） | [深入 OpenAI Codex CLI](/zh/agents/inside-codex-cli) |

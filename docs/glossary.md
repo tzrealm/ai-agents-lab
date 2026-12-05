@@ -6,7 +6,7 @@ Sorted alphabetically. Please add new terms when you add articles. The Chinese c
 |---|---|---|---|
 | A2A (Agent2Agent) | Agent2Agent 协议 | Open protocol for agents built by different teams and frameworks to talk to each other as opaque services (Agent Cards, Tasks, Messages, Artifacts) | [Agent Teams and Protocols](/agents/agent-teams) |
 | ACP (Agent Client Protocol) | 智能体客户端协议 | Protocol that lets front ends (IDEs, web UIs) drive different agent harnesses | [Open-Source Harnesses Compared](/agents/open-source-harnesses) |
-| Agent | 智能体 | An LLM running in a loop that decides its own next action until the goal is reached | [What Is an Agent](/agents/what-is-an-agent) |
+| Agent | 智能体 | A system where an LLM runs tools in a loop and decides its own next step, until the goal is reached or a stopping condition applies | [What Is an Agent](/agents/what-is-an-agent) |
 | Agentic RAG | 智能体式 RAG | Retrieval exposed as a tool so the agent decides when, what, and how often to search | [Agentic RAG and Memory](/agents/agentic-rag-memory) |
 | Agentic System | 智能体系统 | Umbrella term covering both workflows and agents | [Workflows vs Agents](/agents/workflow-vs-agent) |
 | Approval Policy | 审批策略 | Rule for when the harness pauses for a human before acting (e.g. Codex `on-request` / `never`) | [Inside OpenAI Codex CLI](/agents/inside-codex-cli) |

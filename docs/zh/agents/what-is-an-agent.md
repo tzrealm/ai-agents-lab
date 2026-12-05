@@ -1,6 +1,6 @@
 # 什么是 Agent
 
-> **一句话总结**：Agent 是在循环中使用工具、根据观察结果自己决定下一步、直到完成目标的大模型。它的本质不在于工具或框架，而在于**由模型掌控流程**。
+> **一句话总结**：Agent 是由大模型主导流程的系统：模型在循环中调用工具，根据环境反馈自己决定下一步，直到完成目标或触发停止条件（如步数上限）。它的本质不在于工具或框架，而在于**由模型掌控流程**。
 
 ## 背景与动机
 
@@ -13,6 +13,8 @@
 Anthropic 的 [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) 把 Agent 定义为：由 LLM **动态地主导自身流程和工具使用**、自行掌控如何完成任务的系统。落到实践中，Agent 通常就是：
 
 > 一个大模型，使用工具，在循环中，根据环境的反馈行动。
+
+Simon Willison 给出了[更简短的说法](https://simonwillison.net/2025/Sep/18/agents/)：LLM Agent 就是*在循环中运行工具以实现目标*。"以实现目标"意味着循环不是无限的：任务完成时结束，或者在 harness 施加的停止条件（如最大迭代次数）触发时结束。
 
 ### Agent 循环
 
@@ -89,6 +91,7 @@ LangGraph、CrewAI 等是*构建* Agent 的工具。Agent 是循环本身以及�
 ## 参考资料
 
 - Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- Simon Willison, [I think "agent" may finally have a widely enough agreed upon definition to be useful jargon now](https://simonwillison.net/2025/Sep/18/agents/), 2025
 - Yao et al., *ReAct: Synergizing Reasoning and Acting in Language Models*, 2022. [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)
 - Lilian Weng, [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/), 2023
 - Zero2Agent，[什么是 Agent](https://onefly.top/zero2Agent/learn-agent-basic/01-what-is-an-agent/index.html)
