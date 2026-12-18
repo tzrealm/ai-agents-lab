@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
+import cjkFriendly from 'markdown-it-cjk-friendly'
 import { en } from './en.mts'
 import { zh, zhSearch } from './zh.mts'
 import { REPO } from './shared.mts'
@@ -18,6 +19,10 @@ export default withMermaid(
     markdown: {
       math: true,
       lineNumbers: true,
+      // Let **bold** work next to CJK punctuation, e.g. `在**工作流（Workflow）**中`
+      config: (md) => {
+        md.use(cjkFriendly)
+      },
     },
 
     // English is the default locale (served at /), Simplified Chinese under /zh/
