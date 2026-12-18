@@ -29,7 +29,9 @@ flowchart LR
 
 Each turn, the model looks at everything so far (the goal, previous actions, tool results) and picks one of two things: call another tool, or stop and answer. This pattern of interleaving reasoning with actions was popularized by the ReAct paper ([Yao et al., 2022](https://arxiv.org/abs/2210.03629)).
 
-### A spectrum, not a binary
+### Not "agent or not", but "how much does the model decide?"
+
+There is no sharp line between "an LLM app" and "an agent". A more useful question is: **how much of the process does the model decide, and how much does your code decide?** Going down the table below, the model takes over more and more:
 
 | Level | What the model decides | Example |
 |---|---|---|
@@ -38,7 +40,7 @@ Each turn, the model looks at everything so far (the goal, previous actions, too
 | Workflow | The content of each step; **your code** fixes the steps | Draft → translate → proofread pipeline |
 | Agent | **Which steps to take, in what order, and when to stop** | "Find and fix the failing test" |
 
-Autonomy is a dial. You turn it up only when the task needs it — see [Workflows vs Agents](./workflow-vs-agent).
+Think of it as a dial for how much the model is in charge (its autonomy). Turn it up only when the task needs it — see [Workflows vs Agents](./workflow-vs-agent).
 
 ### Where agents work well today
 
@@ -84,7 +86,7 @@ A chatbot that only talks back isn't directing a process or acting on an environ
 
 ## Discussion questions
 
-- Pick a task from your own work. Where would it sit on the autonomy spectrum, and why?
+- Pick a task from your own work. Which row of that table would it fit, and why?
 - Why do coding agents work better than, say, agents that book travel?
 - In the code example, what could go wrong if `max_steps` were removed?
 
