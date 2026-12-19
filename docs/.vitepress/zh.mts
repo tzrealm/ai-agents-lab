@@ -3,7 +3,7 @@ import { REPO } from './shared.mts'
 
 export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
   lang: 'zh-CN',
-  title: 'AI Agent 实验室',
+  title: 'AI Agent 学习手册',
   description: '一起学习构建 AI Agent：笔记 + 可运行代码',
 
   themeConfig: {
@@ -168,7 +168,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
 
     footer: {
       message: '内容采用 CC BY-NC-SA 4.0 协议共享',
-      copyright: '© AI Agent 实验室贡献者',
+      copyright: '© AI Agent 学习手册贡献者',
     },
   },
 }

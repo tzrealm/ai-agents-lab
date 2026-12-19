@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: AI Agent 实验室
+  name: AI Agent 学习手册
   text: 一起学习构建 AI Agent
   tagline: 从工具调用到上下文工程、MCP、多 Agent 协作、Harness 剖析与生产部署 —— 笔记 + 可运行代码
   image:
     src: /logo.svg
-    alt: AI Agent 实验室
+    alt: AI Agent 学习手册
   actions:
     - theme: brand
       text: 按学习路线开始
