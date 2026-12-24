@@ -4,7 +4,7 @@ import { REPO } from './shared.mts'
 export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
   lang: 'zh-CN',
   title: 'AI Agent 学习手册',
-  description: '一起学习构建 AI Agent：笔记 + 可运行代码',
+  description: '一起动手学做 AI Agent：笔记 + 可运行的代码',
 
   themeConfig: {
     nav: [
@@ -28,7 +28,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
       ],
       '/zh/': [
         { text: '学习路线', link: '/zh/roadmap' },
-        { text: '按阶段的文章', link: '/zh/agents/' },
+        { text: '各阶段文章', link: '/zh/agents/' },
         {
           text: '阶段 1 · 核心概念',
           collapsed: false,
@@ -36,7 +36,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: '什么是 Agent', link: '/zh/agents/what-is-an-agent' },
             { text: '工作流与 Agent 的区别', link: '/zh/agents/workflow-vs-agent' },
             { text: 'Agent 的核心组成', link: '/zh/agents/core-components' },
-            { text: '为什么 Demo 一落地就不稳定', link: '/zh/agents/why-demos-break' },
+            { text: '为什么 Demo 一上线就不稳定', link: '/zh/agents/why-demos-break' },
           ],
         },
         {
@@ -85,14 +85,14 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
           items: [
             { text: '单 Agent 与多 Agent', link: '/zh/agents/single-vs-multi-agent' },
             { text: '工作流模式：链式、路由、并行', link: '/zh/agents/workflow-patterns' },
-            { text: '编排者-工作者与评估者-优化者', link: '/zh/agents/orchestrator-evaluator' },
+            { text: '编排者-执行者与评估者-优化者', link: '/zh/agents/orchestrator-evaluator' },
             { text: '子 Agent 与上下文隔离', link: '/zh/agents/subagents' },
             { text: 'Agent 团队与通信协议', link: '/zh/agents/agent-teams' },
-            { text: '人在回路', link: '/zh/agents/human-in-the-loop' },
+            { text: '人工介入', link: '/zh/agents/human-in-the-loop' },
           ],
         },
         {
-          text: '阶段 7 · Coding Agent 与 Harness 剖析',
+          text: '阶段 7 · 编程 Agent 与 Harness 拆解',
           collapsed: true,
           items: [
             { text: '什么是 Harness', link: '/zh/agents/what-is-a-harness' },
@@ -143,7 +143,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: '05 · MCP 服务器', link: '/zh/projects/05-mcp-server' },
             { text: '05 · LangGraph 入门', link: '/zh/projects/05-langgraph-basics' },
             { text: '06 · 研究助手', link: '/zh/projects/06-research-assistant' },
-            { text: '07 · 迷你 Coding Agent', link: '/zh/projects/07-mini-coding-agent' },
+            { text: '07 · 迷你编程 Agent', link: '/zh/projects/07-mini-coding-agent' },
             { text: '08 · Agent 评估', link: '/zh/projects/08-agent-evals' },
           ],
         },
@@ -178,7 +178,7 @@ export const zhSearch = {
     button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
     modal: {
       noResultsText: '没有找到相关结果',
-      resetButtonTitle: '清除查询',
+      resetButtonTitle: '清空搜索词',
       footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' },
     },
   },
