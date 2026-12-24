@@ -33,6 +33,34 @@ status: completed after 4 model call(s)
 
 Two parallel calls in step 1, an error result in step 2, a corrected retry in step 3, and a final answer in step 4.
 
+### Run it with a local model (Ollama)
+
+No API key? [Ollama](https://ollama.com/) serves an [Anthropic-compatible endpoint](https://docs.ollama.com/api/anthropic-compatibility), and the Anthropic SDK reads its address from `ANTHROPIC_BASE_URL`, so the same code runs against a local model unchanged. With Ollama running:
+
+```bash
+ollama pull qwen3.5:9b                # about 7.6 GB; any model with tool support works
+
+export ANTHROPIC_BASE_URL=http://localhost:11434
+export ANTHROPIC_API_KEY=ollama       # any non-empty value
+export AGENT_MODEL=qwen3.5:9b
+uv run --extra anthropic python main.py --provider anthropic
+```
+
+In one run with Ollama 0.40.11, `qwen3.5:9b` finished the demo prompt in 3 model calls (output will vary between runs):
+
+```text
+  step 1 | get_weather({"city": "Paris"}) -> [ok] Paris: 18.5 °C, light rain
+  step 1 | get_weather({"city": "Tokyo"}) -> [ok] Tokyo: 24.0 °C, sunny
+  step 2 | convert_units({"value": 18.5, "from_unit": "c", "to_unit": "f"}) -> [ok] 18.5 c = 65.3 f
+  step 2 | calculator({"expression": "(18.5 + 24.0) / 2"}) -> [ok] 21.25
+
+status: completed after 3 model call(s)
+```
+
+- The first call is slow because the model has to load into memory.
+- Ollama supports only a subset of the Anthropic API; for example, `tool_choice` and token counting are not available.
+- To go back to Claude, run `unset ANTHROPIC_BASE_URL AGENT_MODEL` and set a real API key.
+
 ## Architecture
 
 ```mermaid

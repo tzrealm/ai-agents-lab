@@ -33,6 +33,34 @@ status: completed after 4 model call(s)
 
 第 1 步并行调用两个工具，第 2 步出现一个错误结果，第 3 步改正后重试，第 4 步给出最终答案。
 
+### 用本地模型运行（Ollama）
+
+没有 API key 也能用真实模型练习。[Ollama](https://ollama.com/) 提供[兼容 Anthropic 的接口](https://docs.ollama.com/api/anthropic-compatibility)，而 Anthropic SDK 会从 `ANTHROPIC_BASE_URL` 读取服务地址，所以代码一行不用改，就能连上本地模型。先启动 Ollama，然后运行：
+
+```bash
+ollama pull qwen3.5:9b                # about 7.6 GB; any model with tool support works
+
+export ANTHROPIC_BASE_URL=http://localhost:11434
+export ANTHROPIC_API_KEY=ollama       # any non-empty value
+export AGENT_MODEL=qwen3.5:9b
+uv run --extra anthropic python main.py --provider anthropic
+```
+
+下面是用 Ollama 0.40.11 和 `qwen3.5:9b` 跑 Demo 问题的一次结果，共调用模型 3 次（每次运行的输出可能不同）：
+
+```text
+  step 1 | get_weather({"city": "Paris"}) -> [ok] Paris: 18.5 °C, light rain
+  step 1 | get_weather({"city": "Tokyo"}) -> [ok] Tokyo: 24.0 °C, sunny
+  step 2 | convert_units({"value": 18.5, "from_unit": "c", "to_unit": "f"}) -> [ok] 18.5 c = 65.3 f
+  step 2 | calculator({"expression": "(18.5 + 24.0) / 2"}) -> [ok] 21.25
+
+status: completed after 3 model call(s)
+```
+
+- 第一次调用比较慢，因为要先把模型加载进内存。
+- Ollama 只支持 Anthropic API 的一部分功能，例如不支持 `tool_choice` 和 token 计数。
+- 想换回 Claude，运行 `unset ANTHROPIC_BASE_URL AGENT_MODEL`，再设置真实的 API key。
+
 ## 架构
 
 ```mermaid

@@ -45,6 +45,21 @@ uv run --extra anthropic python main.py --provider anthropic \
 
 `AGENT_PROVIDER=anthropic` works as an alternative to `--provider anthropic`.
 
+### Local model with Ollama (no API key)
+
+[Ollama](https://ollama.com/) serves an [Anthropic-compatible endpoint](https://docs.ollama.com/api/anthropic-compatibility), so the same provider works with a local model and no code changes. With Ollama running:
+
+```bash
+ollama pull qwen3.5:9b                # about 7.6 GB; any model with tool support works
+
+export ANTHROPIC_BASE_URL=http://localhost:11434
+export ANTHROPIC_API_KEY=ollama       # any non-empty value
+export AGENT_MODEL=qwen3.5:9b
+uv run --extra anthropic python main.py --provider anthropic
+```
+
+The first call is slow while the model loads. Ollama supports only a subset of the Anthropic API (no `tool_choice` or token counting, for example). To go back to Claude, run `unset ANTHROPIC_BASE_URL AGENT_MODEL` and set a real API key.
+
 ## Experiment log
 
 | Date | Change | Result / observation |
