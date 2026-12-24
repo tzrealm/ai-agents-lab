@@ -45,6 +45,25 @@ Consequences worth internalizing:
 - "Memory" across sessions is something you build — see [Context, state, and memory](./context-state-memory).
 - You can edit history before resending (trim, summarize, inject), which is the basis of [context engineering](./context-engineering) and [compaction](./context-compaction). Some providers now also offer server-side conversation state as an option, but the client-side model above is the one to understand first.
 
+### Other providers use other endpoints
+
+`POST /v1/messages` is Anthropic's endpoint, not a universal standard. As of December 2026:
+
+| Provider | Endpoint | Notes |
+|---|---|---|
+| Anthropic | `POST /v1/messages` | Related: `/v1/messages/count_tokens`, `/v1/messages/batches` |
+| OpenAI | `POST /v1/responses` | [Recommended for new projects](https://developers.openai.com/api/docs/guides/migrate-to-responses) |
+| OpenAI | `POST /v1/chat/completions` | Older, still supported and widely imitated |
+| Google Gemini | `POST /v1beta/interactions` | [Recommended for new projects](https://ai.google.dev/gemini-api/docs/interactions-overview) |
+| Google Gemini | `POST /v1beta/models/{model}:generateContent` | The original API, still supported |
+
+Two things to know:
+
+- **Many services speak someone else's format.** DeepSeek offers both an OpenAI-format and an [Anthropic-format](https://api-docs.deepseek.com/guides/anthropic_api/) API, and so do local servers such as [vLLM](https://docs.vllm.ai/en/latest/serving/online_serving/) and [Ollama](https://docs.ollama.com/api/anthropic-compatibility). Switching often means changing only the base URL, API key, and model name, but "compatible" rarely means complete: check which fields are ignored or unsupported.
+- **Some APIs can store the conversation for you.** With Responses you can pass `previous_response_id`, and with Interactions `previous_interaction_id`, instead of resending the history.
+
+The core idea carries over: send messages, tool definitions, and settings; get back text or tool-call requests; run the tools and return the results. Learn one API well and moving to another is mostly a matter of field names and message formats.
+
 ### Tokens and limits
 
 Models read and write **tokens** (sub-word pieces), not characters. Two limits matter:

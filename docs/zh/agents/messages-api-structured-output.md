@@ -45,6 +45,25 @@ sequenceDiagram
 - 跨会话的"记忆"需要你自己实现，见[上下文、状态与记忆](./context-state-memory)。
 - 重发前你可以修改历史（裁剪、做摘要、插入内容），这正是[上下文工程](./context-engineering)和[上下文压缩](./context-compaction)的基础。现在有些厂商也可以在服务端保存对话状态，但还是先弄懂上面这种由客户端管理历史的方式。
 
+### 其他厂商用的是别的接口
+
+`POST /v1/messages` 是 Anthropic 的接口，不是通用标准。截至 2026 年 12 月，几家主要厂商的接口如下：
+
+| 厂商 | 接口 | 说明 |
+|---|---|---|
+| Anthropic | `POST /v1/messages` | 相关接口：`/v1/messages/count_tokens`（计算 token 数）、`/v1/messages/batches`（批量处理） |
+| OpenAI | `POST /v1/responses` | [官方推荐新项目使用](https://developers.openai.com/api/docs/guides/migrate-to-responses) |
+| OpenAI | `POST /v1/chat/completions` | 较早的接口，仍受支持，很多厂商都兼容它的格式 |
+| Google Gemini | `POST /v1beta/interactions` | [官方推荐新项目使用](https://ai.google.dev/gemini-api/docs/interactions-overview) |
+| Google Gemini | `POST /v1beta/models/{model}:generateContent` | 最早的接口，仍受支持 |
+
+有两点需要知道：
+
+- **很多服务兼容别家的格式。** DeepSeek 同时提供 OpenAI 格式和 [Anthropic 格式](https://api-docs.deepseek.com/guides/anthropic_api/)的 API，[vLLM](https://docs.vllm.ai/en/latest/serving/online_serving/)、[Ollama](https://docs.ollama.com/api/anthropic-compatibility) 这类本地部署工具也是。切换时往往只要改 base URL、API key 和模型名。不过"兼容"通常不等于功能齐全，要查清楚哪些字段会被忽略或不支持。
+- **有些 API 可以替你保存对话。** 用 Responses 时可以传 `previous_response_id`，用 Interactions 时可以传 `previous_interaction_id`，不用再重发历史。
+
+核心思路是相通的：把消息、工具定义和参数发过去，模型返回文本或工具调用请求，你执行工具，再把结果传回去。学会一家的 API，换到别家主要是改字段名和消息格式。
+
 ### Token 与上限
 
 模型读写的是 **token**（通常比单词更小的文本片段），不是字符。有两个上限需要关注：
