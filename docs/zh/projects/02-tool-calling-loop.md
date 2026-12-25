@@ -110,6 +110,15 @@ flowchart LR
 
 ### 4. 循环，以及什么时候停
 
+每一轮循环做这几件事：
+
+1. **调用模型**：发送系统提示词、完整的 `messages` 和工具定义。
+2. **保存回复**：把模型的回复原样加入 `messages`。
+3. **判断停止原因**：不是 `tool_use` 就结束，并返回对应状态。
+4. **执行工具**：把所有结果放进一条 user 消息，加入 `messages`，进入下一轮。
+
+模型自己不记事，全靠 `messages` 知道之前发生了什么，所以第 2 步和第 4 步都不能少。
+
 循环根据 `stop_reason` 决定下一步：`tool_use` 就继续；`end_turn` 就返回答案；`max_tokens` 和 `refusal` 会作为状态返回，不抛异常；遇到其他原因就停止，并返回这个原因；`max_steps` 限制总步数。
 
 <<< @/../projects/02-tool-calling-loop/agent.py#loop

@@ -110,6 +110,15 @@ The registry is the safety net: unknown tools, missing or unexpected parameters,
 
 ### 4. The loop and its exits
 
+Each pass through the loop does the following:
+
+1. **Call the model** with the system prompt, the full `messages` list, and the tool definitions.
+2. **Save the reply**: append the model's reply to `messages` unchanged.
+3. **Check the stop reason**: if it isn't `tool_use`, stop and return the matching status.
+4. **Run the tools**: put all the results in one user message, append it to `messages`, and start the next pass.
+
+The model remembers nothing on its own; `messages` is the only way it knows what has happened so far, so neither step 2 nor step 4 can be skipped.
+
 The loop branches on `stop_reason`: `tool_use` continues; `end_turn` returns the answer; `max_tokens` and `refusal` are reported rather than raised; anything else stops with that reason; and `max_steps` bounds the whole thing.
 
 <<< @/../projects/02-tool-calling-loop/agent.py#loop
