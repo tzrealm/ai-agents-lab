@@ -47,6 +47,7 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: 'Tool Calling End to End', link: '/agents/tool-calling' },
             { text: 'Writing Tools the Model Can Use Well', link: '/agents/tool-design' },
             { text: 'SDKs Compared', link: '/agents/sdk-comparison' },
+            { text: 'Project: Tool-calling loop', link: '/projects/02-tool-calling-loop' },
           ],
         },
         {
@@ -58,6 +59,7 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: 'Context Engineering', link: '/agents/context-engineering' },
             { text: 'Context Compaction', link: '/agents/context-compaction' },
             { text: 'Planning, Reflection, and Loop Engineering', link: '/agents/planning-reflection-loops' },
+            { text: 'Project: ReAct agent', link: '/projects/03-react-agent' },
           ],
         },
         {
@@ -67,6 +69,7 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: 'RAG Fundamentals', link: '/agents/rag-fundamentals' },
             { text: 'Advanced Retrieval', link: '/agents/advanced-retrieval' },
             { text: 'Agentic RAG and Memory', link: '/agents/agentic-rag-memory' },
+            { text: 'Project: RAG pipeline', link: '/projects/04-rag-pipeline' },
           ],
         },
         {
@@ -77,6 +80,8 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: 'Skills: Loading Knowledge on Demand', link: '/agents/skills' },
             { text: 'LangGraph in Depth', link: '/agents/langgraph' },
             { text: 'Framework Survey and How to Choose', link: '/agents/framework-survey' },
+            { text: 'Project: MCP server', link: '/projects/05-mcp-server' },
+            { text: 'Project: LangGraph basics', link: '/projects/05-langgraph-basics' },
           ],
         },
         {
@@ -89,6 +94,7 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: 'Subagents and Context Isolation', link: '/agents/subagents' },
             { text: 'Agent Teams and Protocols', link: '/agents/agent-teams' },
             { text: 'Human-in-the-Loop', link: '/agents/human-in-the-loop' },
+            { text: 'Project: Research assistant', link: '/projects/06-research-assistant' },
           ],
         },
         {
@@ -101,6 +107,7 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: 'Open-Source Harnesses Compared', link: '/agents/open-source-harnesses' },
             { text: 'Permissions, Approvals, and Sandboxing', link: '/agents/permissions-sandboxing' },
             { text: 'Session Logs, Resume, and Interrupts', link: '/agents/sessions-interrupts' },
+            { text: 'Project: Mini coding agent', link: '/projects/07-mini-coding-agent' },
           ],
         },
         {
@@ -113,6 +120,7 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: 'Security: Prompt Injection and Trust Boundaries', link: '/agents/security' },
             { text: 'Fault Tolerance', link: '/agents/fault-tolerance' },
             { text: 'Async and Event-Driven Architecture', link: '/agents/async-architecture' },
+            { text: 'Project: Agent evals', link: '/projects/08-agent-evals' },
           ],
         },
         {
@@ -132,21 +140,7 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: 'Capstone Project Guide', link: '/agents/capstone' },
           ],
         },
-        {
-          text: 'Projects',
-          collapsed: true,
-          items: [
-            { text: 'Overview', link: '/projects/' },
-            { text: '02 · Tool-calling loop', link: '/projects/02-tool-calling-loop' },
-            { text: '03 · ReAct agent', link: '/projects/03-react-agent' },
-            { text: '04 · RAG pipeline', link: '/projects/04-rag-pipeline' },
-            { text: '05 · MCP server', link: '/projects/05-mcp-server' },
-            { text: '05 · LangGraph basics', link: '/projects/05-langgraph-basics' },
-            { text: '06 · Research assistant', link: '/projects/06-research-assistant' },
-            { text: '07 · Mini coding agent', link: '/projects/07-mini-coding-agent' },
-            { text: '08 · Agent evals', link: '/projects/08-agent-evals' },
-          ],
-        },
+        { text: 'All Projects', link: '/projects/' },
         { text: 'Glossary', link: '/glossary' },
       ],
     },

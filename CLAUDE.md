@@ -47,6 +47,7 @@ projects/                # Learning projects; each one is a standalone uv projec
 4. Add at least one test in `tests/` that checks the core logic; `uv run pytest` must pass
 5. Write companion articles in `docs/projects/` and `docs/zh/projects/`. Embed code with `<<< @/../projects/<name>/<file>.py` — **never paste source into Markdown**
 6. Update both `projects/index.md` tables (status → link), and any "hands-on" links in related articles
+7. Add the project page to the sidebar in `en.mts` / `zh.mts`, as the last item of its `Stage N · <theme>` group, labelled `Project: <name>` / `项目：<name>`
 
 ## Project conventions
 

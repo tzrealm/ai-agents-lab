@@ -47,6 +47,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: '工具调用全流程', link: '/zh/agents/tool-calling' },
             { text: '写出模型好用的工具', link: '/zh/agents/tool-design' },
             { text: 'SDK 对比', link: '/zh/agents/sdk-comparison' },
+            { text: '项目：工具调用循环', link: '/zh/projects/02-tool-calling-loop' },
           ],
         },
         {
@@ -58,6 +59,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: '上下文工程', link: '/zh/agents/context-engineering' },
             { text: '上下文压缩', link: '/zh/agents/context-compaction' },
             { text: '规划、反思与循环工程', link: '/zh/agents/planning-reflection-loops' },
+            { text: '项目：ReAct Agent', link: '/zh/projects/03-react-agent' },
           ],
         },
         {
@@ -67,6 +69,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: 'RAG 基础', link: '/zh/agents/rag-fundamentals' },
             { text: '进阶检索', link: '/zh/agents/advanced-retrieval' },
             { text: 'Agentic RAG 与记忆架构', link: '/zh/agents/agentic-rag-memory' },
+            { text: '项目：RAG 流水线', link: '/zh/projects/04-rag-pipeline' },
           ],
         },
         {
@@ -77,6 +80,8 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: 'Skills：按需加载知识', link: '/zh/agents/skills' },
             { text: '深入 LangGraph', link: '/zh/agents/langgraph' },
             { text: '框架概览与选型', link: '/zh/agents/framework-survey' },
+            { text: '项目：MCP 服务器', link: '/zh/projects/05-mcp-server' },
+            { text: '项目：LangGraph 入门', link: '/zh/projects/05-langgraph-basics' },
           ],
         },
         {
@@ -89,6 +94,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: '子 Agent 与上下文隔离', link: '/zh/agents/subagents' },
             { text: 'Agent 团队与通信协议', link: '/zh/agents/agent-teams' },
             { text: '人工介入', link: '/zh/agents/human-in-the-loop' },
+            { text: '项目：研究助手', link: '/zh/projects/06-research-assistant' },
           ],
         },
         {
@@ -101,6 +107,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: '开源 Harness 对比', link: '/zh/agents/open-source-harnesses' },
             { text: '权限、审批与沙箱', link: '/zh/agents/permissions-sandboxing' },
             { text: '会话日志、恢复与中断', link: '/zh/agents/sessions-interrupts' },
+            { text: '项目：迷你编程 Agent', link: '/zh/projects/07-mini-coding-agent' },
           ],
         },
         {
@@ -113,6 +120,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: '安全：提示词注入与信任边界', link: '/zh/agents/security' },
             { text: '容错', link: '/zh/agents/fault-tolerance' },
             { text: '异步与事件驱动的 Agent 架构', link: '/zh/agents/async-architecture' },
+            { text: '项目：Agent 评估', link: '/zh/projects/08-agent-evals' },
           ],
         },
         {
@@ -132,21 +140,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
             { text: '毕业项目指南', link: '/zh/agents/capstone' },
           ],
         },
-        {
-          text: '实践项目',
-          collapsed: true,
-          items: [
-            { text: '概览', link: '/zh/projects/' },
-            { text: '02 · 工具调用循环', link: '/zh/projects/02-tool-calling-loop' },
-            { text: '03 · ReAct Agent', link: '/zh/projects/03-react-agent' },
-            { text: '04 · RAG 流水线', link: '/zh/projects/04-rag-pipeline' },
-            { text: '05 · MCP 服务器', link: '/zh/projects/05-mcp-server' },
-            { text: '05 · LangGraph 入门', link: '/zh/projects/05-langgraph-basics' },
-            { text: '06 · 研究助手', link: '/zh/projects/06-research-assistant' },
-            { text: '07 · 迷你编程 Agent', link: '/zh/projects/07-mini-coding-agent' },
-            { text: '08 · Agent 评估', link: '/zh/projects/08-agent-evals' },
-          ],
-        },
+        { text: '全部实践项目', link: '/zh/projects/' },
         { text: '术语表', link: '/zh/glossary' },
       ],
     },
