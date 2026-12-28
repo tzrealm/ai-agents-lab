@@ -41,6 +41,8 @@ GATE PASSED: pass@1 = 0.912 >= 0.800
 
 注意各列差距有多大：看 pass@3，任务"几乎总能解出来"；看 pass^3，却有"五分之一的任务不可靠"。成本和延迟是模拟的（假模型用的是模拟时钟，价格也只是示例），但计算方法和真实模型一样，都是从 span（追踪记录里的一个步骤）算出来的。结果写入 `runs/<timestamp>/results.json`，span 写入 `runs/<timestamp>/traces.jsonl`，两者都已加入 gitignore。
 
+没有 API key？可以[用本地模型运行（Ollama）](/zh/projects/local-models)。
+
 ## 架构
 
 ```mermaid

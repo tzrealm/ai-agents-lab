@@ -141,6 +141,7 @@ export const zh: LocaleSpecificConfig<DefaultTheme.Config> = {
           ],
         },
         { text: '全部实践项目', link: '/zh/projects/' },
+        { text: '用本地模型运行（Ollama）', link: '/zh/projects/local-models' },
         { text: '术语表', link: '/zh/glossary' },
       ],
     },

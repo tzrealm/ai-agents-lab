@@ -44,6 +44,8 @@ uv sync --extra anthropic
 uv run python main.py --provider anthropic
 ```
 
+No API key? See [Running Projects with a Local Model (Ollama)](../../docs/projects/local-models.md) · [中文](../../docs/zh/projects/local-models.md).
+
 ## Experiment log
 
 | Date | Change | Result / observation |

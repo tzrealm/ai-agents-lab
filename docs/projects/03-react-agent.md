@@ -23,6 +23,8 @@ export AGENT_MODEL=claude-opus-5-5           # optional; this is the default
 uv run python main.py --provider anthropic   # or AGENT_PROVIDER=anthropic
 ```
 
+No API key? See [Running Projects with a Local Model (Ollama)](/projects/local-models).
+
 ## Architecture
 
 ```mermaid

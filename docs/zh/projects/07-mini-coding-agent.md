@@ -17,6 +17,8 @@ uv run pytest            # offline tests, no API key
 
 想试试真实模型：设置 `AGENT_PROVIDER=anthropic` 和 `ANTHROPIC_API_KEY`（可选 `AGENT_MODEL`，默认 `claude-opus-5-5`）。只在丢了也没关系的代码上这么做。
 
+没有 API key？可以[用本地模型运行（Ollama）](/zh/projects/local-models)。
+
 ## 架构
 
 ```mermaid

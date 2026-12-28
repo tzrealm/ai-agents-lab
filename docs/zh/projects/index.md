@@ -25,6 +25,8 @@ uv run pytest    # 运行测试
 
 测试用的是输出固定的假模型，没有 API key 也能跑。
 
+想用真实模型但没有 API key，可以[用本地模型运行项目（Ollama）](./local-models)。
+
 ::: tip 国内加速
 可以设置 `UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple` 使用清华镜像。
 :::

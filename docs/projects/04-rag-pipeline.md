@@ -41,6 +41,8 @@ uv run pytest
 
 The output shows each hit's fused score and its rank in each retriever, so you can see where BM25 and vectors agree and disagree.
 
+No API key? See [Running Projects with a Local Model (Ollama)](/projects/local-models).
+
 ## Walkthrough
 
 ### 1. Chunking with overlap

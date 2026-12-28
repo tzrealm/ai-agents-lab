@@ -34,6 +34,8 @@ The default demo first prints the compiled graph as Mermaid (`graph.get_graph().
 Steps: 4, messages: 8
 ```
 
+No API key? See [Running Projects with a Local Model (Ollama)](/projects/local-models).
+
 ## Architecture
 
 ```mermaid

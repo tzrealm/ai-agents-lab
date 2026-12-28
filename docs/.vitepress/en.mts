@@ -141,6 +141,7 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
           ],
         },
         { text: 'All Projects', link: '/projects/' },
+        { text: 'Run with a Local Model (Ollama)', link: '/projects/local-models' },
         { text: 'Glossary', link: '/glossary' },
       ],
     },

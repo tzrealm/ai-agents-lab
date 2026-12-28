@@ -58,6 +58,8 @@ uv run python main.py --provider anthropic "How do evaluator loops decide when t
 
 The real models search the same offline corpus, so answers are limited to what is in `corpus/`.
 
+No API key? See [Running Projects with a Local Model (Ollama)](../../docs/projects/local-models.md) · [中文](../../docs/zh/projects/local-models.md).
+
 ## Experiment log
 
 | Date | Change | Result / observation |

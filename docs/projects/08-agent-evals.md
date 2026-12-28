@@ -41,6 +41,8 @@ GATE PASSED: pass@1 = 0.912 >= 0.800
 
 Notice how far apart the columns are: pass@3 says "almost always solvable", pass^3 says "one task in five isn't reliable". Costs and latencies are simulated (the fake model advances a simulated clock and uses illustrative prices), but they are computed from spans exactly as they would be for a real model. Results go to `runs/<timestamp>/results.json` and spans to `runs/<timestamp>/traces.jsonl`, both gitignored.
 
+No API key? See [Running Projects with a Local Model (Ollama)](/projects/local-models).
+
 ## Architecture
 
 ```mermaid

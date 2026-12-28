@@ -57,6 +57,8 @@ uv run python main.py --provider anthropic --trials 3 --k 2
 Default prices (1 / 5 USD per million tokens) are illustrative only. In real mode the
 `llm_judge` grader sends the rubric to `JUDGE_MODEL`; offline it uses a keyword stand-in.
 
+No API key? See [Running Projects with a Local Model (Ollama)](../../docs/projects/local-models.md) · [中文](../../docs/zh/projects/local-models.md).
+
 ## Experiment log
 
 | Date | Change | Result / observation |

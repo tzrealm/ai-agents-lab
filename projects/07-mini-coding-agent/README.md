@@ -51,6 +51,8 @@ AGENT_PROVIDER=anthropic uv run python main.py
 
 The real model is only used when you select it explicitly with `AGENT_PROVIDER=anthropic`.
 
+No API key? See [Running Projects with a Local Model (Ollama)](../../docs/projects/local-models.md) · [中文](../../docs/zh/projects/local-models.md).
+
 ## Safety notes
 
 This is a teaching harness, not a sandbox.

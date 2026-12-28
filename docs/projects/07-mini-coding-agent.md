@@ -17,6 +17,8 @@ uv run pytest            # offline tests, no API key
 
 To try a real model: `AGENT_PROVIDER=anthropic` with `ANTHROPIC_API_KEY` set (optional `AGENT_MODEL`, default `claude-opus-5-5`). Only do this on throwaway code.
 
+No API key? See [Running Projects with a Local Model (Ollama)](/projects/local-models).
+
 ## Architecture
 
 ```mermaid

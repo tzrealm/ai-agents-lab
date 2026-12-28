@@ -27,6 +27,8 @@ uv run python main.py --provider anthropic "How do evaluator loops decide when t
 
 Real models search the same offline corpus, so answers are limited to what's in `corpus/`.
 
+No API key? See [Running Projects with a Local Model (Ollama)](/projects/local-models).
+
 ## Architecture
 
 ```mermaid

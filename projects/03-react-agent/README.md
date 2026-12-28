@@ -48,6 +48,8 @@ uv run python main.py --provider anthropic   # or AGENT_PROVIDER=anthropic
 
 With the real provider the summarizer is `LLMSummarizer`, which calls the same model to write the summary.
 
+No API key? See [Running Projects with a Local Model (Ollama)](../../docs/projects/local-models.md) · [中文](../../docs/zh/projects/local-models.md).
+
 ## Experiment log
 
 | Date | Change | Result / observation |

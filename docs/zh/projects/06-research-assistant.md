@@ -27,6 +27,8 @@ uv run python main.py --provider anthropic "How do evaluator loops decide when t
 
 真实模型检索的也是同一个离线文档库，所以只能根据 `corpus/` 里已有的资料回答。
 
+没有 API key？可以[用本地模型运行（Ollama）](/zh/projects/local-models)。
+
 ## 架构
 
 ```mermaid

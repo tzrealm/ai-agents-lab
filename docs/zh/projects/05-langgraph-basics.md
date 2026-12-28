@@ -34,6 +34,8 @@ uv run python main.py --provider anthropic
 Steps: 4, messages: 8
 ```
 
+没有 API key？可以[用本地模型运行（Ollama）](/zh/projects/local-models)。
+
 ## 架构
 
 ```mermaid

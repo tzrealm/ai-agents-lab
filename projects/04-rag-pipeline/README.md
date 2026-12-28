@@ -49,6 +49,8 @@ Everything runs offline by default: retrieval is local, and the "generator" is a
 
 **Optional real model**: set `ANTHROPIC_API_KEY` (and optionally `AGENT_MODEL`, default `claude-opus-5-5`). With `--provider auto` (default) the key switches generation to Claude; `--provider offline` forces offline mode. Never commit keys.
 
+No API key? See [Running Projects with a Local Model (Ollama)](../../docs/projects/local-models.md) · [中文](../../docs/zh/projects/local-models.md).
+
 ## Experiment log
 
 | Date | Change | Result / observation |

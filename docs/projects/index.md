@@ -24,3 +24,5 @@ uv run pytest    # run tests
 ```
 
 Tests use a deterministic fake LLM provider, so they run without an API key.
+
+To try the projects with a real model but no API key, see [Running Projects with a Local Model (Ollama)](./local-models).
