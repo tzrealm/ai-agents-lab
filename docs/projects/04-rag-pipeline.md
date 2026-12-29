@@ -8,7 +8,7 @@
 ## What you'll build
 
 ```mermaid
-flowchart LR
+flowchart TB
     D[corpus/*.md] --> C["Chunks (doc#n)"]
     C --> B[BM25 index]
     C --> V[TF-IDF vectors]

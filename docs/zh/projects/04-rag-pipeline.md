@@ -8,7 +8,7 @@
 ## 你将构建什么
 
 ```mermaid
-flowchart LR
+flowchart TB
     D[corpus/*.md] --> C["分块 (doc#n)"]
     C --> B[BM25 索引]
     C --> V[TF-IDF 向量]

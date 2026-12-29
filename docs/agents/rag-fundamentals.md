@@ -27,22 +27,20 @@ RAG puts the right facts in front of the model. It doesn't make the model use th
 
 ### The pipeline
 
-A RAG system has two phases: an **offline indexing** phase that runs when documents change, and an **online query** phase that runs per question.
+A RAG system has two phases: an **offline indexing** phase that runs when documents change, and an **online query** phase that runs per question. In the diagram, everything outside the box is the query phase.
 
 ```mermaid
-flowchart LR
-    subgraph Indexing
+flowchart TB
+    subgraph IDX["Indexing (offline)"]
         D[Documents] --> C[Chunk]
         C --> E[Embed]
         E --> I[(Index)]
     end
-    subgraph Query
-        Q[Question] --> QE[Embed query]
-        QE --> S[Search top-k]
-        I --> S
-        S --> R[Rerank]
-        R --> G["Generate<br/>with citations"]
-    end
+    Q[Question] --> QE[Embed query]
+    I --> S[Search top-k]
+    QE --> S
+    S --> R[Rerank]
+    R --> G["Generate<br/>with citations"]
     G --> A[Answer]
 ```
 
