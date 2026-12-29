@@ -63,6 +63,19 @@ BM25 rewards terms that are frequent in the chunk, rare across the corpus, and a
 
 Real systems embed text with a neural model. To stay offline we use L2-normalized TF-IDF vectors: the code has the same shape (embed corpus, embed query, nearest neighbors by cosine), but it only matches shared words. Keep that limitation in mind when comparing modes.
 
+**TF-IDF** (term frequency–inverse document frequency) gives a term a high weight when it is frequent in this chunk but rare across the corpus. We use the smoothed variant from [scikit-learn](https://scikit-learn.org/stable/modules/feature_extraction.html#tfidf-term-weighting):
+
+$$\text{tf-idf}(t,d)=\text{tf}(t,d)\cdot\left(\ln\frac{1+n}{1+\text{df}(t)}+1\right)$$
+
+where $\text{tf}(t,d)$ is how often term $t$ occurs in chunk $d$, $n$ is the number of chunks, and $\text{df}(t)$ is how many chunks contain $t$. For example, with $n = 100$:
+
+| Term | tf | df | idf | tf-idf |
+|---|---|---|---|---|
+| the | 5 | 100 | 1.0 | 5.0 |
+| refund | 3 | 4 | 4.0 | 12.0 |
+
+"the" occurs more often, but it is in every chunk, so "refund" gets the higher weight. Each vocabulary term is one dimension of the vector, and its tf-idf weight is the value in that dimension. After L2 normalization every non-zero vector has length 1, so the dot product in `search` is the cosine similarity.
+
 <<< @/../projects/04-rag-pipeline/vectors.py#vectors
 
 ### 4. Reciprocal rank fusion

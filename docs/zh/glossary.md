@@ -64,6 +64,7 @@
 | Streamable HTTP | Streamable HTTP | MCP 的远程传输方式：每条消息都用 HTTP POST 发到同一个地址，返回 JSON，或者只属于这次请求的 SSE 流 | [模型上下文协议（MCP）](/zh/agents/mcp) |
 | Structured Output | 结构化输出 | 保证模型返回的是符合指定 Schema 的合法 JSON | [Messages API 与结构化输出](/zh/agents/messages-api-structured-output) |
 | Subagent | 子 Agent | 负责某个子任务、有自己独立上下文的 Agent | [子 Agent 与上下文隔离](/zh/agents/subagents) |
+| TF-IDF | 词频-逆文档频率 | 一种词权重：词在当前文档里出现得越多、在整个文档库里越少见，权重越高 | [项目：04-rag-pipeline](/zh/projects/04-rag-pipeline) |
 | Tool Runner | 工具运行器 | SDK 自带的辅助工具，替你跑工具调用循环（如 Anthropic 的 `tool_runner`） | [SDK 对比](/zh/agents/sdk-comparison) |
 | Tool Use | 工具调用 | 让大模型调用外部函数或 API，也称 Function Calling | [工具调用全流程](/zh/agents/tool-calling) |
 | Trace / Span | 追踪记录 / Span | 追踪记录把一次运行记成一棵由 span 组成的树，每次模型调用或工具调用对应一个带计时的 span | [追踪、成本与延迟](/zh/agents/observability) |

@@ -64,6 +64,7 @@ Sorted alphabetically. Please add new terms when you add articles. The Chinese c
 | Streamable HTTP | Streamable HTTP | MCP's remote transport: each message is an HTTP POST to one endpoint; replies are JSON or a request-scoped SSE stream | [Model Context Protocol (MCP)](/agents/mcp) |
 | Structured Output | 结构化输出 | Constraining a response to valid JSON matching a given schema | [Messages APIs and Structured Output](/agents/messages-api-structured-output) |
 | Subagent | 子 Agent | An agent delegated a subtask with its own isolated context | [Subagents and Context Isolation](/agents/subagents) |
+| TF-IDF | 词频-逆文档频率 | Term weight that is high when a term is frequent in a document but rare across the corpus | [Project: 04-rag-pipeline](/projects/04-rag-pipeline) |
 | Tool Runner | 工具运行器 | SDK helper that runs the tool-call loop for you (e.g. Anthropic's `tool_runner`) | [SDKs Compared](/agents/sdk-comparison) |
 | Tool Use | 工具调用 | Letting an LLM call external functions or APIs (a.k.a. function calling) | [Tool Calling End to End](/agents/tool-calling) |
 | Trace / Span | 追踪记录 / Span | A trace records one run as a tree of timed spans, one per model call or tool call | [Tracing, Cost, and Latency](/agents/observability) |

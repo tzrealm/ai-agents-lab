@@ -63,6 +63,19 @@ uv run pytest
 
 真实系统会用神经网络嵌入模型把文本转成向量。为了能离线运行，这里用 L2 归一化的 TF-IDF 向量代替。代码结构一样：把文档库转成向量，把查询转成向量，再按余弦相似度找最近的。但它只能匹配两边都有的词，比较不同模式时要记住这个局限。
 
+**TF-IDF**（词频-逆文档频率，term frequency–inverse document frequency）用来给词分配权重：一个词在当前分块里出现得越多、在整个文档库里越少见，权重就越高。这里用的是 [scikit-learn](https://scikit-learn.org/stable/modules/feature_extraction.html#tfidf-term-weighting) 的平滑版本：
+
+$$\text{tf-idf}(t,d)=\text{tf}(t,d)\cdot\left(\ln\frac{1+n}{1+\text{df}(t)}+1\right)$$
+
+其中 $\text{tf}(t,d)$ 是词 $t$ 在分块 $d$ 中出现的次数，$n$ 是分块总数，$\text{df}(t)$ 是包含词 $t$ 的分块数。例如 $n = 100$ 时：
+
+| 词 | tf | df | idf | tf-idf |
+|---|---|---|---|---|
+| the | 5 | 100 | 1.0 | 5.0 |
+| refund | 3 | 4 | 4.0 | 12.0 |
+
+"the" 出现的次数更多，但每个分块里都有，所以 "refund" 的权重更高。词表中的每个词对应向量的一个维度，该维度的值就是这个词的 tf-idf 权重。经过 L2 归一化后，非零向量的长度都是 1，所以 `search` 里的点积就是余弦相似度。
+
 <<< @/../projects/04-rag-pipeline/vectors.py#vectors
 
 ### 4. 倒数排名融合
