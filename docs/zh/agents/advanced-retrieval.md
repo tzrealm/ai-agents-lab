@@ -36,8 +36,9 @@ flowchart LR
     Q --> V[向量 top-N]
     B --> F["RRF (只看排名)"]
     V --> F
-    F --> R[重排序]
-    R --> K[top-k 给 LLM]
+    F --> K[top-k 给 LLM]
+    F -.-> R["重排序（可选）"]
+    R -.-> K
 ```
 
 ### 上下文检索

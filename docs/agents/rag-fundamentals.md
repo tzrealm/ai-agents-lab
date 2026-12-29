@@ -27,7 +27,7 @@ RAG puts the right facts in front of the model. It doesn't make the model use th
 
 ### The pipeline
 
-A RAG system has two phases: an **offline indexing** phase that runs when documents change, and an **online query** phase that runs per question. In the diagram, everything outside the box is the query phase.
+A RAG system has two phases: an **offline indexing** phase that runs when documents change, and an **online query** phase that runs per question. In the diagram, everything outside the box is the query phase, and dashed arrows mark an optional step.
 
 ```mermaid
 flowchart TB
@@ -37,10 +37,11 @@ flowchart TB
         E --> I[(Index)]
     end
     Q[Question] --> QE[Embed query]
-    I --> S[Search top-k]
+    I --> S[Search top-N]
     QE --> S
-    S --> R[Rerank]
-    R --> G["Generate<br/>with citations"]
+    S --> G["Generate with citations<br/>(top-k)"]
+    S -.-> R["Rerank (optional)"]
+    R -.-> G
     G --> A[Answer]
 ```
 
@@ -81,9 +82,11 @@ $$\text{score}(q,d)=\sum_{t\in q}\text{IDF}(t)\cdot\frac{f(t,d)\,(k_1+1)}{f(t,d)
 
 where $f(t,d)$ is how often term $t$ occurs in $d$, $|d|$ is the chunk length, and avgdl is the average chunk length. $k_1$ controls how quickly repeated terms stop adding score, and $b$ controls length normalization (common defaults are $k_1$ around 1.2–2.0 and $b = 0.75$). Rare terms get a high IDF, so an exact match on "E1234" counts for a lot. Most production systems combine BM25 with vectors — see [hybrid search](./advanced-retrieval).
 
-### 4. Reranking
+### 4. Reranking (optional)
 
 First-stage retrieval has to be cheap because it scores the whole corpus. A common pattern is to retrieve a generous candidate set (say, the top 50–150), then **rerank** it with a slower, more accurate model — typically a cross-encoder that reads the query and the chunk *together* ([Nogueira & Cho, 2019](https://arxiv.org/abs/1901.04085)) — and keep only the best few for the prompt.
+
+Reranking isn't required. Without it, you simply take the first k search results. It's worth adding when the right chunk often makes the candidate set but doesn't rank near the top (good recall@50 but poor recall@5); the price is extra latency and cost per query. The [companion project](/projects/04-rag-pipeline) skips this step: it merges the rankings from its two retrievers with [Reciprocal Rank Fusion (RRF)](./advanced-retrieval) and takes the top k directly.
 
 ### 5. Generation with citations
 

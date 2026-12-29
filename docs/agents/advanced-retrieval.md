@@ -36,8 +36,9 @@ flowchart LR
     Q --> V[Vector top-N]
     B --> F["RRF (ranks only)"]
     V --> F
-    F --> R[Rerank]
-    R --> K[Top-k to LLM]
+    F --> K[Top-k to LLM]
+    F -.-> R["Rerank (optional)"]
+    R -.-> K
 ```
 
 ### Contextual retrieval
