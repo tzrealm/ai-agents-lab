@@ -4,7 +4,8 @@ in-process through the SDK's `Client` (no subprocess, no network)."""
 import json
 
 import pytest
-from mcp import Client
+from mcp import Client, MCPError
+from mcp.server.mcpserver.exceptions import ToolError
 
 import server
 
@@ -29,9 +30,9 @@ def test_add_and_search_notes(sandbox):
 
 
 def test_add_note_validates_input():
-    with pytest.raises(ValueError):
+    with pytest.raises(ToolError, match="must not be empty"):
         server.add_note("   ", "body")
-    with pytest.raises(ValueError):
+    with pytest.raises(ToolError, match="too long"):
         server.add_note("t", "x" * (server.MAX_BODY_CHARS + 1))
 
 
@@ -64,7 +65,7 @@ def test_convert_units(value, src, dst, expected):
 
 
 def test_convert_units_rejects_mixed_dimensions():
-    with pytest.raises(ValueError):
+    with pytest.raises(ToolError, match="Cannot convert"):
         server.convert_units(1, "kg", "m")
 
 
@@ -97,6 +98,7 @@ async def test_client_lists_and_calls_tools():
 
         bad = await client.call_tool("convert_units", {"value": 1, "from_unit": "kg", "to_unit": "m"})
         assert bad.is_error  # tool errors come back as results, not exceptions
+        assert "Cannot convert 'kg' to 'm'" in bad.content[0].text  # the model sees why
 # #endregion client
 
 
@@ -113,3 +115,15 @@ async def test_client_reads_resource_and_prompt():
 
         prompt = await client.get_prompt("review_notes", {"topic": "skills"})
         assert "skills" in prompt.messages[0].content.text
+
+
+@pytest.mark.anyio
+async def test_client_sees_validation_and_not_found_messages():
+    async with Client(server.mcp) as client:
+        empty = await client.call_tool("add_note", {"title": " ", "body": "b"})
+        assert empty.is_error
+        assert "title must not be empty" in empty.content[0].text
+
+        # Resources have no is_error result: a failed read is a protocol error.
+        with pytest.raises(MCPError, match="No note with id 99"):
+            await client.read_resource("notes://99")

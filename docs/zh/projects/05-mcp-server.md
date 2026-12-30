@@ -65,13 +65,13 @@ flowchart LR
 
 <<< @/../projects/05-mcp-server/server.py#tools
 
-错误就是普通的异常。SDK 会把它转换成 `isError: true` 的工具结果，模型能看到错误信息并自己改正，思路和阶段 2 的错误结果一样。
+对于预料之中的失败（比如输入不合法），抛出 SDK 提供的 `ToolError`。客户端会收到 `isError: true` 的工具结果，里面带有你写的错误信息，模型能看到哪里出了问题并自己改正，思路和阶段 2 的错误结果一样。其他异常（包括 `ValueError`）都会被当作程序崩溃：结果仍然是 `isError: true`，但模型只能看到 `Error executing tool <name>`，详细信息只写进服务器日志，避免泄露内部细节。
 
 <<< @/../projects/05-mcp-server/server.py#convert
 
 ### 4. 资源与提示词
 
-资源通过 URI 来访问。`notes://{note_id}` 是一个模板，SDK 会把 `note_id` 作为参数传入。提示词是由用户触发的模板，引导模型按特定方式使用这些工具。这里已经有一点"把流程打包"的意思，[Skills](/zh/agents/skills) 在这个思路上走得更远。
+资源通过 URI 来访问。`notes://{note_id}` 是一个模板，SDK 会把 `note_id` 作为参数传入。如果笔记不存在，处理函数会抛出 `ResourceNotFoundError`，客户端收到的是协议错误，因为读取资源没有 `isError` 这种结果。提示词是由用户触发的模板，引导模型按特定方式使用这些工具。这里已经有一点"把流程打包"的意思，[Skills](/zh/agents/skills) 在这个思路上走得更远。
 
 <<< @/../projects/05-mcp-server/server.py#resources
 
@@ -94,6 +94,7 @@ flowchart LR
 | `test_convert_units_rejects_mixed_dimensions` | `kg → m` 会报错，而不是返回无意义的结果 |
 | `test_client_lists_and_calls_tools` | 通过 MCP 检查 schema、注解、`structuredContent` 和 `isError` |
 | `test_client_reads_resource_and_prompt` | 静态资源、模板资源，以及提示词渲染 |
+| `test_client_sees_validation_and_not_found_messages` | 工具调用被拒绝、笔记资源不存在时，客户端都能收到具体的错误信息 |
 
 ## 练习
 

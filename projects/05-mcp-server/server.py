@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import TypedDict
 
 from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ResourceNotFoundError, ToolError
 from mcp.types import ToolAnnotations
 
 MAX_TITLE_CHARS = 200
@@ -101,9 +102,13 @@ def add_note(title: str, body: str, tags: list[str] | None = None) -> dict:
     """
     title, body = title.strip(), body.strip()
     if not title:
-        raise ValueError("title must not be empty")
+        # ToolError marks an expected failure, so its message reaches the model.
+        # Any other exception counts as a crash and the SDK hides its text.
+        raise ToolError("title must not be empty")
     if len(title) > MAX_TITLE_CHARS or len(body) > MAX_BODY_CHARS:
-        raise ValueError("title or body is too long")
+        raise ToolError(
+            f"title or body is too long (max {MAX_TITLE_CHARS} and {MAX_BODY_CHARS} characters)"
+        )
     notes = load_notes()
     note = Note(
         id=max((n.id for n in notes), default=0) + 1,
@@ -203,7 +208,7 @@ def convert_units(value: float, from_unit: str, to_unit: str) -> float:
             return round(value * table[src] / table[dst], 6)
     if src in TEMPERATURE and dst in TEMPERATURE:
         return round(_from_celsius(_to_celsius(value, src), dst), 6)
-    raise ValueError(f"Cannot convert {from_unit!r} to {to_unit!r}")
+    raise ToolError(f"Cannot convert {from_unit!r} to {to_unit!r}")
 # #endregion convert
 
 
@@ -225,7 +230,7 @@ def one_note(note_id: str) -> str:
     for note in load_notes():
         if str(note.id) == note_id:
             return json.dumps(asdict(note), indent=2)
-    raise ValueError(f"No note with id {note_id}")
+    raise ResourceNotFoundError(f"No note with id {note_id}")
 # #endregion resources
 
 

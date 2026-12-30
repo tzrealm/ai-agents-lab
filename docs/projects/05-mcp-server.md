@@ -65,13 +65,13 @@ Each decorated function becomes a tool. The signature becomes `inputSchema`, and
 
 <<< @/../projects/05-mcp-server/server.py#tools
 
-Errors are ordinary exceptions. The SDK turns them into a tool result with `isError: true`, so the model sees the message and can recover, the same idea as stage 2's error results.
+For failures you expect, such as bad input, raise the SDK's `ToolError`. The client gets a tool result with `isError: true` and your message, so the model can see what went wrong and recover, the same idea as stage 2's error results. Any other exception, including `ValueError`, counts as a crash: the result is still `isError: true`, but the model only sees `Error executing tool <name>`, and the details stay in the server log so internals don't leak.
 
 <<< @/../projects/05-mcp-server/server.py#convert
 
 ### 4. Resources and a prompt
 
-Resources are addressed by URI. `notes://{note_id}` is a template, and the SDK passes `note_id` as an argument. The prompt is a user-triggered template that nudges the model to use the tools in a particular way. It's a small taste of the "packaged procedure" idea that [Skills](/agents/skills) take further.
+Resources are addressed by URI. `notes://{note_id}` is a template, and the SDK passes `note_id` as an argument. If the note doesn't exist, the handler raises `ResourceNotFoundError`, which reaches the client as a protocol error, because resource reads have no `isError` result. The prompt is a user-triggered template that nudges the model to use the tools in a particular way. It's a small taste of the "packaged procedure" idea that [Skills](/agents/skills) take further.
 
 <<< @/../projects/05-mcp-server/server.py#resources
 
@@ -94,6 +94,7 @@ The decorators return the original functions, so most tests just call them. For 
 | `test_convert_units_rejects_mixed_dimensions` | `kg → m` raises instead of returning nonsense |
 | `test_client_lists_and_calls_tools` | Schemas, annotations, `structuredContent`, and `isError` over MCP |
 | `test_client_reads_resource_and_prompt` | Static and templated resources, prompt rendering |
+| `test_client_sees_validation_and_not_found_messages` | The client receives the actual error message, for both a rejected tool call and a missing note resource |
 
 ## Exercises
 
