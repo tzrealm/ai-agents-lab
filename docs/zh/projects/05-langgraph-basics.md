@@ -41,7 +41,9 @@ uv run pytest             # no network, no key
 Steps: 4, messages: 8
 ```
 
-最后运行两张并行分发的小图。想用真实模型代替脚本：
+磁盘上并没有 `trip.txt` 和 `summary.txt`，它们只是一个 Python 字典里的键：`main.py` 把 `WORKSPACE` 复制成 `files`，工具读写的就是这个字典。程序退出后，内容就没了。
+
+演示最后会运行两张并行分发的小图。想用真实模型代替脚本：
 
 ```bash
 export ANTHROPIC_API_KEY=...          # never commit keys
@@ -83,7 +85,20 @@ flowchart LR
 
 <<< @/../projects/05-langgraph-basics/graph.py#state
 
+`messages` 里的每一项都是 LangChain 的消息对象，类型表示这条消息由谁产生：
+
+| 类型 | 由谁产生 | 在本项目中 |
+|---|---|---|
+| `SystemMessage` | 开发者 | `SYSTEM_PROMPT`，每次调用模型时临时加上，不存入状态 |
+| `HumanMessage` | 用户 | `TASK` |
+| `AIMessage` | 模型 | 最终回答，或带 `tool_calls` 的工具调用请求 |
+| `ToolMessage` | 工具 | 一次工具调用的结果 |
+
+`main.py` 传入的是 `("user", TASK)`，`add_messages` 会把这个元组转换成 `HumanMessage`。
+
 ### 2. 节点与工具
+
+`graph.stream()` 是执行引擎，负责决定接下来运行哪个节点、把更新合并到状态里，并保存检查点。具体的工作在节点里完成：`agent` 调用模型，`ToolNode` 调用 `tools.py` 里的函数。设置 `stream_mode="updates"` 后，引擎每次给出的是节点返回的更新（以节点名为键），而不是完整状态。`main.py` 打印的就是这些更新。
 
 `agent` 节点就是一次模型调用加一次步数计数。检查点保存器会把 `steps` 和其他状态一起保存，所以节点看到新的用户消息时，会重新开始计数。否则对话一长，多轮加起来就会用完步数上限。
 
@@ -185,7 +200,7 @@ flowchart LR
 
 1. 用预置的 `tools_condition` 替换 `route_after_agent`，再把步数上限加回来。会少掉什么？
 2. 添加一个 `compact` 节点，历史变长时用它总结旧消息（见[上下文压缩](/zh/agents/context-compaction)）。应该从哪个节点连到它？
-3. 把 `InMemorySaver` 换成 `SqliteSaver`（`langgraph-checkpoint-sqlite`），在运行中途强制结束进程，然后恢复。
+3. 把 `InMemorySaver` 换成 `SqliteSaver`（`langgraph-checkpoint-sqlite`），在 `write_file` 刚执行完时强制结束进程，然后传入 `None` 作为输入来恢复运行。消息里说文件已经写入，但它还在 `files` 里吗？想办法解决这个问题（提示：[检查点里有什么](/zh/agents/langgraph#检查点里有什么)）。
 4. 运行后打印 `graph.get_state_history(config)`，找到 `write_file` 之前的那个检查点。
 5. 用 `langchain.agents.create_agent` 重建这个 Agent，对比两张图（`draw_mermaid()`）。
 

@@ -121,6 +121,17 @@ graph.get_state_history(config)    # every checkpoint, for debugging or time tra
 | `SqliteSaver` | `langgraph-checkpoint-sqlite` | 本地开发 |
 | `PostgresSaver` | `langgraph-checkpoint-postgres` | 生产环境 |
 
+#### 检查点里有什么
+
+| 数据 | 用途 |
+|---|---|
+| 状态的值 | 你定义的键，例如 `messages` 和 `steps` |
+| 调度信息 | 各通道（channel）的版本号，以及每个节点看过哪些版本。LangGraph 据此算出接下来运行哪些节点 |
+| 标识和元数据 | 线程 id、检查点 id、父检查点、时间、来源和超步序号，用来把检查点串成历史 |
+| 待处理的写入（pending writes） | 和检查点存在一起：中断时传出的内容、恢复时传入的值，以及超步完成之前已经跑完的节点的输出 |
+
+**状态以外的东西都不会保存**，例如节点里的局部变量、被工具修改的对象和磁盘上的文件。重启之后，消息里可能写着工具已经写入了某些内容，实际上却已经不在了。这类数据要放进状态，或者存到持久化存储里。
+
 检查点是**短期记忆，每个线程各存各的**。如果要跨线程共享记忆（用户偏好、学到的事实），LangGraph 另有**存储**（store）机制（如 `InMemoryStore`，通过 `compile(store=...)` 传入），见 [Agentic RAG 与记忆](./agentic-rag-memory)。
 
 ### 中断：人工介入

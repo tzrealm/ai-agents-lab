@@ -121,6 +121,17 @@ graph.get_state_history(config)    # every checkpoint, for debugging or time tra
 | `SqliteSaver` | `langgraph-checkpoint-sqlite` | Local development |
 | `PostgresSaver` | `langgraph-checkpoint-postgres` | Production |
 
+#### What a checkpoint contains
+
+| Data | What it's for |
+|---|---|
+| State values | Your keys, such as `messages` and `steps` |
+| Scheduling data | Channel versions, and which ones each node has seen. LangGraph uses them to work out which nodes run next |
+| Ids and metadata | Thread id, checkpoint id, parent checkpoint, timestamp, source, and superstep number. They link checkpoints into a history |
+| Pending writes | Stored alongside the checkpoint: interrupt payloads, resume values, and the output of nodes that finished before the superstep was complete |
+
+**Anything outside the state is not saved**: local variables in a node, objects your tools change, or files on disk. After a restart, the messages can say a tool wrote something that no longer exists. Keep such data in the state or in durable storage.
+
 Checkpoints are **short-term, per-thread** memory. For memory shared across threads (user preferences, learned facts), LangGraph has a separate **store** (`InMemoryStore`, passed as `compile(store=...)`). See [Agentic RAG and memory](./agentic-rag-memory).
 
 ### Interrupts: human in the loop

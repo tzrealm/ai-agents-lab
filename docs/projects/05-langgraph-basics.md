@@ -41,7 +41,9 @@ The demo first prints the compiled graph as Mermaid (`graph.get_graph().draw_mer
 Steps: 4, messages: 8
 ```
 
-It ends with the two fan-out graphs. To use a real model instead of the script:
+`trip.txt` and `summary.txt` never exist on disk. They are keys in a Python dict: `main.py` copies `WORKSPACE` into `files`, and the tools read and write that dict. It's gone when the program exits.
+
+The demo ends with the two fan-out graphs. To use a real model instead of the script:
 
 ```bash
 export ANTHROPIC_API_KEY=...          # never commit keys
@@ -83,7 +85,20 @@ A node returns only the keys it wants to update, and a **reducer** decides how e
 
 <<< @/../projects/05-langgraph-basics/graph.py#state
 
+Each entry in `messages` is a LangChain message object, and its type says who produced it:
+
+| Type | Produced by | In this project |
+|---|---|---|
+| `SystemMessage` | The developer | `SYSTEM_PROMPT`, added on every model call and not stored in state |
+| `HumanMessage` | The user | `TASK` |
+| `AIMessage` | The model | A final answer, or a request with `tool_calls` |
+| `ToolMessage` | A tool | The result of one tool call |
+
+`main.py` passes `("user", TASK)`. The `add_messages` reducer converts that tuple to a `HumanMessage`.
+
 ### 2. Nodes and tools
+
+`graph.stream()` is the engine. It decides which node runs next, merges each update into the state, and saves checkpoints. The work itself happens inside the nodes: `agent` calls the model, and `ToolNode` calls the functions in `tools.py`. With `stream_mode="updates"`, the engine yields what each node returned, keyed by node name, instead of the full state. `main.py` prints those updates.
 
 The `agent` node is one model call plus a step count. The checkpointer saves `steps` along with everything else, so the node restarts the count when it sees a new human message. Otherwise a long chat would use up the cap across turns.
 
@@ -185,7 +200,7 @@ These tests check the **graph**: routing, limits, pausing, and merging. They don
 
 1. Replace `route_after_agent` with the prebuilt `tools_condition` and re-add the step cap. What do you lose?
 2. Add a `compact` node that summarizes old messages when the history gets long (see [Context compaction](/agents/context-compaction)). Where should the edge into it come from?
-3. Swap `InMemorySaver` for `SqliteSaver` (`langgraph-checkpoint-sqlite`), kill the process mid-run, and resume.
+3. Swap `InMemorySaver` for `SqliteSaver` (`langgraph-checkpoint-sqlite`), kill the process right after `write_file` runs, and resume by passing `None` as the input. The messages say the file was written, but is it still in `files`? Fix that (hint: [what a checkpoint contains](/agents/langgraph#what-a-checkpoint-contains)).
 4. Print `graph.get_state_history(config)` after a run and find the checkpoint just before `write_file`.
 5. Rebuild the agent with `langchain.agents.create_agent` and compare the graphs (`draw_mermaid()`).
 
