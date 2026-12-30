@@ -50,6 +50,8 @@ claude mcp list
 
 Inside Claude Code, `/mcp` shows the server's status. Try: "Save a note titled 'MCP transports' saying stdio and Streamable HTTP", then "Convert 5 miles to km".
 
+For a step-by-step check (errors, resources, prompts, approvals) and what to do if `/mcp` doesn't list the server, see [Try it by hand in Claude Code](../../docs/projects/05-mcp-server.md#try-it-by-hand-in-claude-code) · [中文](../../docs/zh/projects/05-mcp-server.md#在-claude-code-里手动测试).
+
 ### Connect it to other MCP hosts
 
 Most desktop hosts accept a JSON config with this shape (check your host's docs for the file location):

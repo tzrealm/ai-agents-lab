@@ -96,6 +96,47 @@ The decorators return the original functions, so most tests just call them. For 
 | `test_client_reads_resource_and_prompt` | Static and templated resources, prompt rendering |
 | `test_client_sees_validation_and_not_found_messages` | The client receives the actual error message, for both a rejected tool call and a missing note resource |
 
+## Try it by hand in Claude Code
+
+The automated tests show that the server is correct. They can't show whether a real model picks the right tool, or what the host does before running it. Check that by hand after connecting the server.
+
+**Before you start**
+
+- Open a **new** Claude Code session in the project where you ran `claude mcp add`, and check that `/mcp` lists `notes`.
+- Use the default permission mode (`Shift+Tab` switches modes), because other modes may skip approval prompts. When asked, approve one call at a time rather than always allowing the tool.
+
+| # | You type | What you should see | Why test it |
+|---|---|---|---|
+| 1 | `Save a note titled "MCP transports" saying stdio and Streamable HTTP` | A call to `add_note`, perhaps after `search_notes` to check for duplicates | You never named a tool, so the model has to choose from the **descriptions** |
+| 2 | `Use the notes tools to convert 1 kg to m` | `Cannot convert 'kg' to 'm'`, then an explanation from the model | Shows whether the **error message** is good enough to act on |
+| 3 | `@notes:notes://all Summarize these notes` | A summary based on `notes://all`, without `search_notes`. The host may attach the content directly, or the model may read it with a tool such as `ReadMcpResourceTool` | With a **resource**, you choose the data by URI instead of leaving the model to search for it |
+| 4 | `/mcp__notes__review_notes MCP` | The model searches the notes, then lists key points and open questions | A **prompt** is a template that the user triggers |
+| 5 | `Delete that note`, then **reject** the approval | The note is still there | The **safety boundary** is in the host, not in the model's good behavior |
+| 6 | In another new session: `What notes do I have?` | The note is still listed | Notes live in the **server's file**, not in the conversation |
+
+Model behavior varies between runs. In step 2, for example, the model may answer without calling the tool. If so, tell it that it must call the tool.
+
+Don't rely on the model's word that something was saved or deleted. After steps 1 and 5, look at the data itself:
+
+```bash
+cat ~/mcp-notes/notes.json
+```
+
+Non-ASCII text appears as `\uXXXX` escapes there, which is the default behavior of `json.dumps`.
+
+**If `/mcp` doesn't list `notes`**
+
+- The session was open before you registered the server: start a new one.
+- The session started in another directory: `claude mcp add` uses the **local** scope by default, so the server only loads in the project where you added it. Run `claude mcp get notes` there to check it. To use the server in every project, add it with `-s user`.
+
+**What each kind of test tells you**
+
+| | Automated tests | Testing by hand |
+|---|---|---|
+| Checks | Tool logic, schemas, error results | Tool choice, recovery from errors, approval prompts |
+| Repeatable | Yes, same result every time | No, one run is only one sample |
+| Needs a model | No | Yes |
+
 ## Exercises
 
 1. Add `update_note(note_id, body)` and decide on its annotations. Is it idempotent? Destructive?
