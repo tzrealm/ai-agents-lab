@@ -46,6 +46,40 @@ def test_step_cap_stops_a_looping_model():
     assert "3-step limit" in result["messages"][-1].content
 
 
+def test_step_cap_restarts_on_each_turn():
+    model = ScriptedChatModel(replies=[
+        says("one"),
+        says("two"),
+        calls_tools(tool_call("calculator", {"expression": "1+1"}, "c1")),
+        says("three"),
+    ])
+    graph = build_agent(model, build_tools({}), max_steps=2, checkpointer=InMemorySaver())
+    config = {"configurable": {"thread_id": "chat"}}
+    results = [graph.invoke({"messages": [("user", "go")]}, config) for _ in range(3)]
+    assert [r["messages"][-1].content for r in results] == ["one", "two", "three"]
+    assert [r["steps"] for r in results] == [1, 1, 2]  # still counts within a turn
+
+
+def test_give_up_answers_pending_tool_calls():
+    model = ScriptedChatModel(replies=[
+        calls_tools(tool_call("calculator", {"expression": "1+1"}, "c1"),
+                    tool_call("write_file", {"path": "a.txt", "content": "hi"}, "c2")),
+        says("Back on track."),
+    ])
+    files: dict[str, str] = {}
+    graph = build_agent(model, build_tools(files), max_steps=1, checkpointer=InMemorySaver())
+    config = {"configurable": {"thread_id": "chat"}}
+    stopped = graph.invoke({"messages": [("user", "go")]}, config)
+    skipped = [m for m in stopped["messages"] if isinstance(m, ToolMessage)]
+    assert [m.tool_call_id for m in skipped] == ["c1", "c2"]
+    assert all(m.content.startswith("Not run") for m in skipped)
+    assert files == {}  # answered, but never executed
+    assert "1-step limit" in stopped["messages"][-1].content
+
+    resumed = graph.invoke({"messages": [("user", "try again")]}, config)
+    assert resumed["messages"][-1].content == "Back on track."
+
+
 def test_recursion_limit_is_a_backstop():
     looping = ScriptedChatModel(replies=[calls_tools(tool_call("calculator", {"expression": "1+1"}, "c"))])
     graph = build_agent(looping, build_tools({}), max_steps=1000)

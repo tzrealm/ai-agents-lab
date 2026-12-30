@@ -142,7 +142,7 @@ final = graph.invoke(Command(resume="approve"), config)
 
 ### 限制
 
-`recursion_limit` 限制单次运行的超步数，超出时抛出 `GraphRecursionError`。新版本的默认值很大（LangGraph 1.2 中为 10,007），所以它只是最后一道保险，不能当预算用。可以每次运行单独设置（在 config 顶层写 `{"recursion_limit": 50}`），再像项目里那样，在状态中自己控制步数、时间和成本预算。
+`recursion_limit` 限制单次运行的超步数，超出时抛出 `GraphRecursionError`。新版本的默认值很大（LangGraph 1.2 中为 10,007），所以它只是最后一道保险，不能当预算用。可以每次运行单独设置（在 config 顶层写 `{"recursion_limit": 50}`），再像项目里那样，在状态中自己控制步数、时间和成本预算。使用检查点保存器时，这些计数会带到同一线程的下一轮，所以按轮计算的预算要在收到新的用户消息时重置。
 
 ## 代码示例
 

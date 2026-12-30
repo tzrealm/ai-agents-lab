@@ -31,9 +31,13 @@
 ```bash
 cd projects/05-langgraph-basics
 uv sync
-uv run python main.py     # scripted model, offline, deterministic
+uv run python main.py                 # scripted model, offline, deterministic
+uv run python main.py --max-steps 2   # hit the step cap
+uv run python main.py --approve       # ask before write_file runs
 uv run pytest
 ```
+
+For what to expect from each command, and small changes that make the tests fail, see [How to test it](../../docs/projects/05-langgraph-basics.md#how-to-test-it) · [中文](../../docs/zh/projects/05-langgraph-basics.md#怎么测试).
 
 Optional: a real model via `langchain-anthropic` (the fake is always the default):
 
@@ -50,8 +54,8 @@ No API key? See [Running Projects with a Local Model (Ollama)](../../docs/projec
 
 | Date | Change | Result / observation |
 |---|---|---|
-| | `max_steps=2` in `main.py` | |
-| | Pass `require_approval=frozenset({"write_file"})` and handle `__interrupt__` in `main.py` | |
+| | `--max-steps 2` with a real model, then ask a follow-up on the same thread | |
+| | `--approve` with a real model, and reject | Does it retry, work around the denial, or tell you? |
 | | Remove `handle_tool_errors=True` from `ToolNode` and ask for a missing file | |
 | | Replace `operator.add` on `findings` with no reducer | (Expect: `InvalidUpdateError` — two branches wrote one key in the same step) |
 

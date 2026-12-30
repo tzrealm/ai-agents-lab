@@ -142,7 +142,7 @@ Two rules from the docs: interrupts **require a checkpointer and a thread id**, 
 
 ### Limits
 
-`recursion_limit` caps the number of supersteps per run and raises `GraphRecursionError` when exceeded. The default in recent versions is large (10,007 in LangGraph 1.2), so it's a safety net, not a budget. Set it per run (`{"recursion_limit": 50}` at the top level of the config) and enforce your own step, time, and cost budgets in state, as the project does.
+`recursion_limit` caps the number of supersteps per run and raises `GraphRecursionError` when exceeded. The default in recent versions is large (10,007 in LangGraph 1.2), so it's a safety net, not a budget. Set it per run (`{"recursion_limit": 50}` at the top level of the config) and enforce your own step, time, and cost budgets in state, as the project does. With a checkpointer, those counters carry over to the next turn on the same thread, so reset any per-turn budget when a new user message arrives.
 
 ## Code example
 

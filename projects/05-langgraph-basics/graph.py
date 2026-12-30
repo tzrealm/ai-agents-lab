@@ -14,7 +14,7 @@ from __future__ import annotations
 from typing import Literal
 
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import BaseTool
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode
@@ -30,7 +30,8 @@ SYSTEM_PROMPT = (
 # #region state
 class AgentState(MessagesState):
     """`messages` (inherited) uses the add_messages reducer: node updates are
-    appended, not overwritten. `steps` has no reducer, so each update replaces it."""
+    appended, not overwritten. `steps` has no reducer, so each update replaces it.
+    With a checkpointer both survive across turns, so `agent` restarts `steps`."""
 
     steps: int
 # #endregion state
@@ -50,11 +51,19 @@ def build_agent(
     # #region nodes
     def agent(state: AgentState) -> dict:
         """Call the model once with the full history; count the step."""
+        # A human message on top means a new turn. The checkpointer restored the
+        # previous turn's count, so start again or a long chat would hit the cap.
+        new_turn = isinstance(state["messages"][-1], HumanMessage)
+        steps = 0 if new_turn else state.get("steps", 0)
         reply = model_with_tools.invoke([SystemMessage(SYSTEM_PROMPT), *state["messages"]])
-        return {"messages": [reply], "steps": state.get("steps", 0) + 1}
+        return {"messages": [reply], "steps": steps + 1}
 
     def give_up(state: AgentState) -> dict:
-        return {"messages": [AIMessage(f"Stopped: reached the {max_steps}-step limit.")]}
+        """End the run cleanly. Model APIs usually expect a result for every tool
+        call, so answer the pending ones or the next turn on this thread may fail."""
+        skipped = [ToolMessage("Not run: step limit reached.", tool_call_id=c["id"], status="error")
+                   for c in state["messages"][-1].tool_calls]
+        return {"messages": [*skipped, AIMessage(f"Stopped: reached the {max_steps}-step limit.")]}
     # #endregion nodes
 
     # #region review
