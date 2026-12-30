@@ -19,7 +19,7 @@ uv run --with "mcp[cli]" mcp dev server.py  # optional: open it in the MCP Inspe
 接入 Claude Code（在项目目录下执行；`--` 之后的内容是启动服务器的命令）：
 
 ```bash
-claude mcp add --transport stdio --env NOTES_DIR="$HOME/mcp-notes" notes \
+claude mcp add notes --transport stdio --env NOTES_DIR="$HOME/mcp-notes" \
   -- uv run --directory "$(pwd)" python server.py
 ```
 

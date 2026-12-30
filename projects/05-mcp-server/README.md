@@ -43,7 +43,7 @@ uv run --with "mcp[cli]" mcp dev server.py
 Use an absolute path so the server starts from any directory. Everything after `--` is the command that launches the server:
 
 ```bash
-claude mcp add --transport stdio --env NOTES_DIR="$HOME/mcp-notes" notes \
+claude mcp add notes --transport stdio --env NOTES_DIR="$HOME/mcp-notes" \
   -- uv run --directory "$(pwd)" python server.py
 claude mcp list
 ```
