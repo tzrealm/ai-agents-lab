@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Current file (venv in the same folder)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${fileDirname}",
+      "python": "${fileDirname}/.venv/bin/python",
+      "console": "integratedTerminal"
+    }
+  ]
+}
