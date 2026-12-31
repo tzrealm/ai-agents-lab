@@ -13,7 +13,7 @@ Anthropic 的 [Building effective agents](https://www.anthropic.com/engineering/
 ### 人可以在哪些地方介入
 
 ```mermaid
-flowchart LR
+flowchart TD
     P[计划] --> H1{批准<br/>计划？}
     H1 -->|是| A[执行]
     H1 -->|修改| P

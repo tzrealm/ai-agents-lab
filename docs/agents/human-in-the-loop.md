@@ -13,7 +13,7 @@ Anthropic's [Building effective agents](https://www.anthropic.com/engineering/bu
 ### Where a human can step in
 
 ```mermaid
-flowchart LR
+flowchart TD
     P[Plan] --> H1{Approve<br/>plan?}
     H1 -->|yes| A[Act]
     H1 -->|edit| P
