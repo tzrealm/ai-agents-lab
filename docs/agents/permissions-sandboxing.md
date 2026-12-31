@@ -13,7 +13,7 @@ That layer has to work when the model is confused, and also when it is being man
 ### Capability is not permission
 
 ```mermaid
-flowchart LR
+flowchart TD
     M[Model requests<br/>a tool call] --> V[Validate input]
     V --> R{"Rules<br/>deny / ask / allow"}
     R -->|deny| X[Error to model]

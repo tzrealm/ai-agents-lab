@@ -13,7 +13,7 @@
 ### 能力不等于权限
 
 ```mermaid
-flowchart LR
+flowchart TD
     M["模型请求<br/>工具调用"] --> V[校验输入]
     V --> R{"规则<br/>deny / ask / allow"}
     R -->|deny| X[向模型返回错误]
