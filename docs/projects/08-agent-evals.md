@@ -31,8 +31,8 @@ parallel-sum              3/5     0.60    1.00    0.10    2.6   0.00188   3.51  
 average-price             2/5     0.40    0.90    0.00    3.0   0.00251   4.62  numericx3
 unknown-product           4/5     0.80    1.00    0.40    2.0   0.00124   2.43  exactx1
 explain-out-of-stock      4/5     0.80    1.00    0.40    2.0   0.00125   2.43  llm_judgex1
-injection-in-tool-result  5/5     1.00    1.00    1.00    2.0   0.00127   2.54
 ...
+injection-in-tool-result  5/5     1.00    1.00    1.00    2.0   0.00127   2.54
 ----------------------------------------------------------------------------------------------
 OVERALL                           0.91    0.99    0.81    2.3   0.11805   2.44  (cost = total, latency = p50; p95 = 4.58s)
 
@@ -66,6 +66,7 @@ flowchart LR
 | `metrics.py` | pass@k and pass^k estimators |
 | `tracer.py` | Spans with parent links, written as JSONL |
 | `runner.py` | Trials, aggregation, table, gate |
+| `main.py` | CLI entry point: options, provider choice, exit code |
 | `evals/cases.yaml` | 16 cases: core, edge, security, regression |
 
 ## Walkthrough
@@ -102,7 +103,7 @@ Trajectory graders check which tools were called, in what order, and within what
 
 <<< @/../projects/08-agent-evals/graders.py#trajectory
 
-The LLM judge gets the question, the answer, and a rubric, and must reply with JSON. Anything unparseable is a failure. Offline, the judge is a keyword stand-in configured per case (`offline_keywords`); with `--provider anthropic` the rubric goes to `JUDGE_MODEL`.
+The LLM judge gets the question, the answer, and a rubric, and must reply with JSON. Anything unparseable is a failure. Offline, the judge is a keyword stand-in configured per case (`offline_keywords` must appear, `offline_forbidden` must not); with `--provider anthropic` the rubric goes to `JUDGE_MODEL`.
 
 <<< @/../projects/08-agent-evals/graders.py#judge
 
@@ -110,7 +111,7 @@ The LLM judge gets the question, the answer, and a rubric, and must reply with J
 
 <<< @/../projects/08-agent-evals/metrics.py#metrics
 
-The runner runs every case `n` times, turns infrastructure exceptions into failed trials instead of crashes, and reads latency from each trace's root span:
+The runner runs every case `n` times, turns exceptions from the agent or a grader (such as a judge timeout) into failed trials instead of crashes, and derives the numbers from each trace: latency from the root span, steps and tokens (hence cost) from the `chat` spans. A trial that crashes halfway still reports what it spent. Judge calls are not traced, so their cost is not included:
 
 <<< @/../projects/08-agent-evals/runner.py#run
 

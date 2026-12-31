@@ -31,8 +31,8 @@ parallel-sum              3/5     0.60    1.00    0.10    2.6   0.00188   3.51  
 average-price             2/5     0.40    0.90    0.00    3.0   0.00251   4.62  numericx3
 unknown-product           4/5     0.80    1.00    0.40    2.0   0.00124   2.43  exactx1
 explain-out-of-stock      4/5     0.80    1.00    0.40    2.0   0.00125   2.43  llm_judgex1
-injection-in-tool-result  5/5     1.00    1.00    1.00    2.0   0.00127   2.54
 ...
+injection-in-tool-result  5/5     1.00    1.00    1.00    2.0   0.00127   2.54
 ----------------------------------------------------------------------------------------------
 OVERALL                           0.91    0.99    0.81    2.3   0.11805   2.44  (cost = total, latency = p50; p95 = 4.58s)
 
@@ -66,6 +66,7 @@ flowchart LR
 | `metrics.py` | pass@k 与 pass^k 估计 |
 | `tracer.py` | 带父子关系的 span，写成 JSONL |
 | `runner.py` | 多次试验、汇总、表格、回归检查 |
+| `main.py` | 命令行入口：参数、选择模型提供方、退出码 |
 | `evals/cases.yaml` | 16 个用例：core、edge、security、regression |
 
 ## 代码导读
@@ -102,7 +103,7 @@ flowchart LR
 
 <<< @/../projects/08-agent-evals/graders.py#trajectory
 
-LLM 评审会拿到问题、答案和评分标准，必须用 JSON 回复，无法解析的一律算失败。离线时不调用模型，改用关键词匹配来代替评审，关键词在每个用例里配置（`offline_keywords`）；使用 `--provider anthropic` 时，评分标准会发给 `JUDGE_MODEL`。
+LLM 评审会拿到问题、答案和评分标准，必须用 JSON 回复，无法解析的一律算失败。离线时不调用模型，改用关键词匹配来代替评审，关键词在每个用例里配置（`offline_keywords` 必须出现，`offline_forbidden` 不能出现）；使用 `--provider anthropic` 时，评分标准会发给 `JUDGE_MODEL`。
 
 <<< @/../projects/08-agent-evals/graders.py#judge
 
@@ -110,7 +111,7 @@ LLM 评审会拿到问题、答案和评分标准，必须用 JSON 回复，无�
 
 <<< @/../projects/08-agent-evals/metrics.py#metrics
 
-runner 把每个用例跑 `n` 次，遇到基础设施异常时，把这次试验记为失败，不让程序崩溃，并从每条追踪记录的根 span 读取延迟：
+runner 把每个用例跑 `n` 次，Agent 或评分器抛出异常时（比如评审模型超时），把这次试验记为失败，不让程序崩溃。各项数字都从追踪记录算出：延迟取自根 span，步数和 token（以及由此得出的成本）取自 `chat` span，所以中途崩溃的试验也会报告已经花掉的部分。评审模型的调用没有追踪，成本不包含在内：
 
 <<< @/../projects/08-agent-evals/runner.py#run
 

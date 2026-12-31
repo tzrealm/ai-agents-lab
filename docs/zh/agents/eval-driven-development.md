@@ -97,7 +97,7 @@ Anthropic 的指南区分了两类评估：
 
 ## 代码示例
 
-在项目 [`08-agent-evals`](/zh/projects/08-agent-evals) 中，这项检查最后只返回一个退出码，CI 系统有它就够了：
+在项目 [`08-agent-evals`](/zh/projects/08-agent-evals) 中，这项检查最后只返回一个退出码，CI 系统有它就够了。下面是简化版（实际代码的提示文案不同）：
 
 ```python
 def check_gate(report, threshold, metric="pass@1"):

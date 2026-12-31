@@ -115,7 +115,7 @@ Benchmarks are useful for choosing a model, but they are not *your* tasks, and p
 
 ## Code example
 
-The project [`08-agent-evals`](/projects/08-agent-evals) implements all of this. A case combines graders; a trial passes only if all of them pass:
+The project [`08-agent-evals`](/projects/08-agent-evals) implements the offline core of this: code-based outcome and trajectory graders, an LLM judge, repeated trials, and both metrics. It leaves out tool-argument checks, pairwise comparison, human grading, and online evals. A case combines graders; a trial passes only if all of them pass:
 
 ```yaml
 - id: parallel-sum

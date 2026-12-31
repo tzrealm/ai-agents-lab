@@ -107,7 +107,8 @@ with tracer.span("invoke_agent", **{"gen_ai.operation.name": "invoke_agent"}):
         ...
         for use in tool_uses:
             with tracer.span(f"execute_tool {use.name}",
-                             **{"gen_ai.tool.name": use.name, "gen_ai.tool.call.id": use.id}):
+                             **{"gen_ai.operation.name": "execute_tool",
+                                "gen_ai.tool.name": use.name, "gen_ai.tool.call.id": use.id}):
                 ...
 ```
 
@@ -121,7 +122,7 @@ Each line of `traces.jsonl` is one span:
                 "gen_ai.response.finish_reasons": ["tool_use"]}}
 ```
 
-The runner reads latency from each root span and sums usage into per-case cost. Swapping the tracer for the OTel SDK is a mechanical change because the names already match.
+The runner reads latency from each root span and sums usage from the `chat` spans into per-case cost, so failed runs are counted too. Swapping the tracer for the OTel SDK is a mechanical change because the names already match.
 
 ## Common misconceptions
 

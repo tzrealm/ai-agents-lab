@@ -107,7 +107,8 @@ with tracer.span("invoke_agent", **{"gen_ai.operation.name": "invoke_agent"}):
         ...
         for use in tool_uses:
             with tracer.span(f"execute_tool {use.name}",
-                             **{"gen_ai.tool.name": use.name, "gen_ai.tool.call.id": use.id}):
+                             **{"gen_ai.operation.name": "execute_tool",
+                                "gen_ai.tool.name": use.name, "gen_ai.tool.call.id": use.id}):
                 ...
 ```
 
@@ -121,7 +122,7 @@ with tracer.span("invoke_agent", **{"gen_ai.operation.name": "invoke_agent"}):
                 "gen_ai.response.finish_reasons": ["tool_use"]}}
 ```
 
-runner 从每个根 span 读取延迟，再把用量加起来，算出每个用例的成本。因为命名已经和 OTel 一致，以后把这个追踪器换成 OTel SDK，只需要做简单的替换。
+runner 从每个根 span 读取延迟，再把 `chat` span 里的用量加起来，算出每个用例的成本，失败的运行也会计入。因为命名已经和 OTel 一致，以后把这个追踪器换成 OTel SDK，只需要做简单的替换。
 
 ## 常见误区
 

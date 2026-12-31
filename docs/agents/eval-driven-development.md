@@ -97,7 +97,7 @@ Run the eval on every change that could affect behavior (prompts, tools, model v
 
 ## Code example
 
-In the project [`08-agent-evals`](/projects/08-agent-evals) the gate is just an exit code, which is all a CI system needs:
+In the project [`08-agent-evals`](/projects/08-agent-evals) the gate is just an exit code, which is all a CI system needs. A simplified version (the real one words its messages differently):
 
 ```python
 def check_gate(report, threshold, metric="pass@1"):

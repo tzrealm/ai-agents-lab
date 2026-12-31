@@ -11,9 +11,9 @@ from typing import Any, Callable
 import yaml
 
 from agent import AgentResult, Model, extract_answer, run_agent
-from graders import build_graders
+from graders import GradeResult, Grader, build_graders
 from metrics import mean, pass_at_k, pass_hat_k, percentile
-from tracer import Tracer
+from tracer import Span, Tracer
 
 
 @dataclass
@@ -36,6 +36,36 @@ def load_cases(path: Path) -> list[dict[str, Any]]:
 
 
 # #region run
+def grade_trial(graders: list[Grader], question: str, result: AgentResult) -> list[GradeResult]:
+    """Grade one trial. Any error, in the agent or in a grader, is a failed grade."""
+    if result.stop == "error":  # never let a lenient grader pass a broken run
+        return [GradeResult("agent_error", False, result.final_text)]
+    grades = []
+    for g in graders:
+        try:
+            grades.append(g.grade(question, result))
+        except Exception as exc:  # e.g. the judge API timed out
+            grades.append(GradeResult(g.name, False, f"[error] {type(exc).__name__}: {exc}"))
+    return grades
+
+
+def usage_from_spans(spans: list[Span], pricing: Pricing) -> dict[str, Any]:
+    """Derive steps, tokens, cost and latency from one trial's trace, so that a
+    trial that crashed halfway still reports what it spent."""
+    chats = [s for s in spans if s.attributes.get("gen_ai.operation.name") == "chat"]
+    input_tokens = sum(s.attributes.get("gen_ai.usage.input_tokens", 0) for s in chats)
+    output_tokens = sum(s.attributes.get("gen_ai.usage.output_tokens", 0) for s in chats)
+    root = next((s for s in spans if s.name == "invoke_agent"), None)
+    return {
+        "steps": len(chats),
+        "tools": [s.attributes["gen_ai.tool.name"] for s in spans if "gen_ai.tool.name" in s.attributes],
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "cost_usd": pricing.cost(input_tokens, output_tokens),
+        "latency_s": root.duration_s if root else 0.0,
+    }
+
+
 def run_eval(
     cases: list[dict[str, Any]],
     model_factory: Callable[[int], Model],
@@ -60,8 +90,7 @@ def run_eval(
                 result = run_agent(case["question"], model_factory(t), tracer, case.get("max_steps", 8))
             except Exception as exc:  # an infrastructure error is a failed trial, not a crash
                 result = AgentResult(final_text=f"[error] {type(exc).__name__}: {exc}", stop="error")
-            grades = [g.grade(case["question"], result) for g in graders]
-            root = next((s for s in tracer.spans_for(trace_id) if s.name == "invoke_agent"), None)
+            grades = grade_trial(graders, case["question"], result)
             trials.append({
                 "case_id": case["id"],
                 "trial": t,
@@ -69,12 +98,7 @@ def run_eval(
                 "grades": [asdict(g) for g in grades],
                 "answer": extract_answer(result.final_text),
                 "stop": result.stop,
-                "steps": result.steps,
-                "tools": [c.name for c in result.tool_calls],
-                "input_tokens": result.input_tokens,
-                "output_tokens": result.output_tokens,
-                "cost_usd": pricing.cost(result.input_tokens, result.output_tokens),
-                "latency_s": root.duration_s if root else 0.0,
+                **usage_from_spans(tracer.spans_for(trace_id), pricing),
             })
     return summarize(cases, trials, n_trials, k)
 # #endregion run

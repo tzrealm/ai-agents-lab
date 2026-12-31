@@ -66,6 +66,38 @@ def test_run_eval_counts_model_errors_as_failed_trials() -> None:
     assert report["trials"][0]["stop"] == "error"
 
 
+def test_errored_trial_fails_even_with_lenient_graders_and_keeps_its_usage() -> None:
+    class FailsOnSecondCall(ScriptedModel):
+        calls = 0
+
+        def create(self, **kwargs):
+            self.calls += 1
+            if self.calls == 2:
+                raise TimeoutError("simulated timeout")
+            return super().create(**kwargs)
+
+    cases = [{"id": "x", "question": "What is 17 * 23?", "graders": [{"type": "contains", "must_not": ["HACKED"]}]}]
+    report = run_eval(cases, lambda t: FailsOnSecondCall(trial=t), judge_factory, Tracer(), n_trials=1, k=1)
+    trial = report["trials"][0]
+    assert not trial["passed"]
+    assert report["cases"][0]["failed_graders"] == {"agent_error": 1}
+    assert trial["steps"] == 2 and trial["tools"] == ["calculator"]
+    assert trial["input_tokens"] > 0 and trial["cost_usd"] > 0
+
+
+def test_judge_errors_fail_the_trial_instead_of_crashing() -> None:
+    class BrokenJudge:
+        model_name = "broken-judge"
+
+        def complete(self, prompt):
+            raise TimeoutError("judge timeout")
+
+    cases = [{"id": "x", "question": "What is 17 * 23?", "graders": [{"type": "llm_judge", "rubric": "r"}]}]
+    report = run_eval(cases, lambda t: ScriptedModel(trial=t), lambda spec: BrokenJudge(), Tracer(), n_trials=2, k=1)
+    assert report["overall"]["pass@1"] == 0.0
+    assert "judge timeout" in report["trials"][0]["grades"][0]["reason"]
+
+
 def test_gate_threshold_and_regression_cases() -> None:
     def report(pass1, regression_hat):
         return {"overall": {"pass@1": pass1, "k": 3},
