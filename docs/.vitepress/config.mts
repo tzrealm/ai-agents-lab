@@ -41,5 +41,11 @@ export default withMermaid(
     },
 
     mermaid: {},
+
+    // Pre-bundle Mermaid so its CommonJS dependencies (e.g. dayjs) get a default
+    // export in `pnpm dev`; without this every page is blank.
+    vite: {
+      optimizeDeps: { include: ['mermaid'] },
+    },
   }),
 )
